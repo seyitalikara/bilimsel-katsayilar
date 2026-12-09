@@ -7,7 +7,8 @@
 | Dosya | Görevi |
 |---|---|
 | `index.html` | Sitenin tamamı (içerik, arama, seçim formu, yönetim paneli) |
-| `firestore.rules` | Firestore güvenlik kuralları; yönetici yetkisini asıl bu dosya belirler |
+| `database.rules.json` | Realtime Database güvenlik kuralları (varsayılan); yönetici yetkisini asıl bu dosya belirler |
+| `firestore.rules` | Cloud Firestore kullanılırsa güvenlik kuralları |
 | `belgeler/` | İki Word belgesi; sitenin “Belgeler” sekmesinden indirilir |
 | `veri.json` | Sitedeki 52 madde ve 16 konunun ham verisi (yalnızca bilgi için; site bunu `index.html` içinden okur) |
 
@@ -35,6 +36,16 @@ Bu aşamada arama, madde ayrıntıları ve konu havuzu tam çalışır. Ödev se
 9. Yönetim sekmesinde **Varsayılan 16 konuyu yükle** düğmesine basın. Bundan sonra konuları buradan düzenleyebilir, kapatabilir veya yeni konu ekleyebilirsiniz.
 
 > `firebaseConfig` içindeki `apiKey` gizli bir anahtar değildir; herkese açık sayfada bulunması normaldir. Verinin güvenliğini `firestore.rules` sağlar.
+
+## Realtime Database ile kullanım (varsayılan ayar)
+
+`index.html` içinde `const VERITABANI = "realtime";` ayarlıdır. Bu durumda:
+
+1. Firebase konsolunda **Build → Realtime Database → Create Database** ile veritabanını oluşturun (konum: Belçika `europe-west1`, mod: **locked mode**).
+2. **Rules** sekmesindeki metnin tamamını silip `database.rules.json` dosyasının içeriğini yapıştırın ve **Publish** deyin. Yönetici e-postaları dosyada yazılıdır; değiştirecekseniz dosyadaki tüm `auth.token.email.toLowerCase() == '…'` ifadelerini güncelleyin.
+3. Realtime Database sayfasının üstünde görünen adresi (ör. `https://proje-default-rtdb.europe-west1.firebasedatabase.app`) `FIREBASE_CONFIG` içine `databaseURL` olarak ekleyin.
+
+Cloud Firestore kullanmak isterseniz ayarı `"firestore"` yapın ve `firestore.rules` dosyasını kullanın.
 
 ## Yönetim panelinde neler yapılır?
 

@@ -216,7 +216,15 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:20px}
    FIREBASE_CONFIG null kaldığı sürece site DEMO modunda çalışır:
    veriler yalnızca bu tarayıcıda saklanır.
    ===================================================================== */
-const FIREBASE_CONFIG = null;
+const FIREBASE_CONFIG = {
+  apiKey: "…",
+  authDomain: "bilimsel-katsayilar.firebaseapp.com",
+  projectId: "bilimsel-katsayilar",
+  storageBucket: "…",
+  messagingSenderId: "…",
+  appId: "…",
+  databaseURL: "https://bilimsel-katsayilar-default-rtdb.europe-west1.firebasedatabase.app"
+};
 /* Örnek:
 const FIREBASE_CONFIG = {
   apiKey: "AIza...",
@@ -224,12 +232,15 @@ const FIREBASE_CONFIG = {
   projectId: "proje-adi",
   storageBucket: "proje-adi.appspot.com",
   messagingSenderId: "1234567890",
-  appId: "1:1234567890:web:abcdef"
+  appId: "1:1234567890:web:abcdef",
+  databaseURL: "https://proje-adi-default-rtdb.europe-west1.firebasedatabase.app"   // Realtime Database için zorunlu
 };
 */
 // Yönetim paneli bu e-postalara görünür. GERÇEK güvenlik firestore.rules dosyasındadır;
 // aynı adresi oraya da yazmalısınız.
-const ADMIN_EMAILS = ["ornek.hoca@universite.edu.tr"];
+// Kullanılacak veritabanı: "realtime" (Realtime Database) veya "firestore" (Cloud Firestore).
+const VERITABANI = "realtime";
+const ADMIN_EMAILS = ["efsane.seyit.ali@gmail.com", "seyitkara@karabuk.edu.tr"];
 const FIREBASE_VERSION = "10.12.2";
 /* ===================================================================== */
 
@@ -353,6 +364,48 @@ async function FirebaseBackend(cfg){
     async listAssignments(){ const q = await F.getDocs(F.collection(db,"atamalar")); return q.docs.map(toPlain); },
     async saveAssignment(a){ a.email=a.email.trim().toLowerCase(); await F.setDoc(F.doc(db,"atamalar",a.email), {...a, tarih: ts()}); },
     async deleteAssignment(email){ await F.deleteDoc(F.doc(db,"atamalar",email)); }
+  };
+}
+
+
+async function RealtimeBackend(cfg){
+  if (!cfg.databaseURL) throw new Error("FIREBASE_CONFIG içinde databaseURL eksik (Realtime Database sayfasının üstündeki adres).");
+  const base = `https://www.gstatic.com/firebasejs/${FIREBASE_VERSION}/`;
+  const [{initializeApp}, A, D] = await Promise.all([
+    import(base+"firebase-app.js"), import(base+"firebase-auth.js"), import(base+"firebase-database.js")]);
+  const app = initializeApp(cfg);
+  const auth = A.getAuth(app); const db = D.getDatabase(app);
+  const R = p => D.ref(db, p);
+  const ts = () => D.serverTimestamp();
+  const key = e => String(e).trim().toLowerCase().replaceAll(".", ",");
+  const plain = o => { if (!o) return o; o = {...o}; for (const k of ["olusturma","guncelleme","tarih"]) if (typeof o[k] === "number") o[k] = new Date(o[k]).toISOString(); return o; };
+  const val = async p => (await D.get(R(p))).val();
+  return {
+    mode: "firebase",
+    onUser(cb){ A.onAuthStateChanged(auth, cb); },
+    async signIn(){ await A.signInWithPopup(auth, new A.GoogleAuthProvider()); },
+    async signOut(){ await A.signOut(auth); },
+    async getSettings(){ return {secimAcik:true, duyuru:"", ...(await val("ayarlar/genel") || {})}; },
+    async saveSettings(s){ await D.update(R("ayarlar/genel"), s); },
+    async getTopics(){ const o = await val("konular"); if (!o) return null; return Object.entries(o).map(([id,t]) => ({id, ...t, maddeler: Object.values(t.maddeler||{})})).sort((a,b)=>a.id.localeCompare(b.id)); },
+    async saveTopic(t){ const {id, ...rest} = t; await D.set(R("konular/"+id), rest); },
+    async deleteTopic(id){ await D.remove(R("konular/"+id)); },
+    async seedTopics(){ const o = {}; DEFAULT_TOPICS.forEach(({id,...rest}) => o[id] = rest); await D.set(R("konular"), o); },
+    async getMySelection(){ const u = auth.currentUser; if (!u) return null; const v = await val("secimler/"+u.uid); return v ? plain({...v, maddeler: Object.values(v.maddeler||{})}) : null; },
+    async saveMySelection(s){
+      const u = auth.currentUser; const p = "secimler/"+u.uid;
+      const ex = await val(p);
+      const body = {...s, uid:u.uid, email:u.email, durum:"beklemede", guncelleme: ts()};
+      if (ex) await D.update(R(p), body);
+      else await D.set(R(p), {...body, olusturma: ts()});
+    },
+    async listSelections(){ const o = await val("secimler") || {}; return Object.values(o).map(v => plain({...v, maddeler: Object.values(v.maddeler||{})})); },
+    async updateSelection(uid, patch){ await D.update(R("secimler/"+uid), {...patch, guncelleme: ts()}); },
+    async deleteSelection(uid){ await D.remove(R("secimler/"+uid)); },
+    async getMyAssignment(){ const u = auth.currentUser; if (!u || !u.email) return null; return plain(await val("atamalar/"+key(u.email))); },
+    async listAssignments(){ const o = await val("atamalar") || {}; return Object.values(o).map(plain); },
+    async saveAssignment(a){ a.email = a.email.trim().toLowerCase(); await D.set(R("atamalar/"+key(a.email)), {...a, tarih: ts()}); },
+    async deleteAssignment(email){ await D.remove(R("atamalar/"+key(email))); }
   };
 }
 
@@ -549,7 +602,7 @@ async function renderAdmin(){
   el.innerHTML = `<div class="panel">Yükleniyor…</div>`;
   let sels=[], asgs=[];
   try { [sels, asgs] = await Promise.all([S.be.listSelections(), S.be.listAssignments()]); }
-  catch(e){ el.innerHTML = `<div class="panel msg err">Okunamadı: ${esc(e.message)}. firestore.rules dosyasındaki yönetici e-postasını kontrol edin.</div>`; return; }
+  catch(e){ el.innerHTML = `<div class="panel msg err">Okunamadı: ${esc(e.message)}. Veritabanı kurallarındaki yönetici e-postasını kontrol edin.</div>`; return; }
   sels.sort((a,b)=>String(a.ad).localeCompare(String(b.ad),"tr"));
   const counts = {}; sels.forEach(s => { const k=s.atananKonuId||s.konuId; counts[k]=(counts[k]||0)+1; });
   const topicOpts = sel => `<option value="">—</option>` + S.topics.map(t=>`<option value="${esc(t.id)}" ${t.id===sel?"selected":""}>${esc(t.baslik)}</option>`).join("");
@@ -682,7 +735,7 @@ window.addEventListener("hashchange", route);
 (async function init(){
   renderCats(); renderGrid();
   if (FIREBASE_CONFIG){
-    try { S.be = await FirebaseBackend(FIREBASE_CONFIG); }
+    try { S.be = VERITABANI === "firestore" ? await FirebaseBackend(FIREBASE_CONFIG) : await RealtimeBackend(FIREBASE_CONFIG); }
     catch(e){ console.error(e); $("#modeBanner").innerHTML = `<div class="banner demo">Firebase yüklenemedi (${esc(e.message)}). Demo moduna geçildi.</div>`; S.be = DemoBackend(); }
   } else S.be = DemoBackend();
   if (S.be.mode==="demo" && !$("#modeBanner").innerHTML)

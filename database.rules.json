@@ -1,0 +1,73 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "ayarlar": {
+      ".read": true,
+      ".write": "(auth != null && auth.token.email_verified == true && (auth.token.email.toLowerCase() == 'efsane.seyit.ali@gmail.com' || auth.token.email.toLowerCase() == 'seyitkara@karabuk.edu.tr'))"
+    },
+    "konular": {
+      ".read": true,
+      ".write": "(auth != null && auth.token.email_verified == true && (auth.token.email.toLowerCase() == 'efsane.seyit.ali@gmail.com' || auth.token.email.toLowerCase() == 'seyitkara@karabuk.edu.tr'))"
+    },
+    "atamalar": {
+      ".read": "(auth != null && auth.token.email_verified == true && (auth.token.email.toLowerCase() == 'efsane.seyit.ali@gmail.com' || auth.token.email.toLowerCase() == 'seyitkara@karabuk.edu.tr'))",
+      ".write": "(auth != null && auth.token.email_verified == true && (auth.token.email.toLowerCase() == 'efsane.seyit.ali@gmail.com' || auth.token.email.toLowerCase() == 'seyitkara@karabuk.edu.tr'))",
+      "$emailKey": {
+        ".read": "auth != null && auth.token.email.toLowerCase().replace('.', ',') == $emailKey"
+      }
+    },
+    "secimler": {
+      ".read": "(auth != null && auth.token.email_verified == true && (auth.token.email.toLowerCase() == 'efsane.seyit.ali@gmail.com' || auth.token.email.toLowerCase() == 'seyitkara@karabuk.edu.tr'))",
+      "$uid": {
+        ".read": "(auth != null && auth.token.email_verified == true && (auth.token.email.toLowerCase() == 'efsane.seyit.ali@gmail.com' || auth.token.email.toLowerCase() == 'seyitkara@karabuk.edu.tr')) || (auth != null && auth.uid == $uid)",
+        ".write": "(auth != null && auth.token.email_verified == true && (auth.token.email.toLowerCase() == 'efsane.seyit.ali@gmail.com' || auth.token.email.toLowerCase() == 'seyitkara@karabuk.edu.tr')) || (auth != null && auth.uid == $uid && root.child('ayarlar/genel/secimAcik').val() != false && newData.child('uid').val() == auth.uid && newData.child('email').val() == auth.token.email && newData.child('durum').val() == 'beklemede' && (!data.exists() || (data.child('durum').val() == 'beklemede' && newData.child('atananKonuId').val() == data.child('atananKonuId').val() && newData.child('ogretmenNotu').val() == data.child('ogretmenNotu').val() && newData.child('olusturma').val() == data.child('olusturma').val())))",
+        ".validate": "newData.hasChildren(['uid', 'email', 'ad', 'ogrenciNo', 'konuId', 'durum'])",
+        "uid": {
+          ".validate": "newData.isString() && newData.val() == $uid"
+        },
+        "email": {
+          ".validate": "newData.isString() && newData.val().length >= 3 && newData.val().length <= 200"
+        },
+        "ad": {
+          ".validate": "newData.isString() && newData.val().length >= 2 && newData.val().length <= 80"
+        },
+        "ogrenciNo": {
+          ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 20"
+        },
+        "konuId": {
+          ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 20"
+        },
+        "konuBaslik": {
+          ".validate": "newData.isString() && newData.val().length >= 0 && newData.val().length <= 200"
+        },
+        "not": {
+          ".validate": "newData.isString() && newData.val().length >= 0 && newData.val().length <= 2000"
+        },
+        "durum": {
+          ".validate": "newData.val() == 'beklemede' || newData.val() == 'onaylandi' || newData.val() == 'reddedildi'"
+        },
+        "atananKonuId": {
+          ".validate": "newData.isString() && newData.val().length >= 0 && newData.val().length <= 20"
+        },
+        "ogretmenNotu": {
+          ".validate": "newData.isString() && newData.val().length >= 0 && newData.val().length <= 2000"
+        },
+        "maddeler": {
+          "$i": {
+            ".validate": "$i.matches(/^1?[0-9]$/) && newData.isNumber()"
+          }
+        },
+        "olusturma": {
+          ".validate": "newData.isNumber()"
+        },
+        "guncelleme": {
+          ".validate": "newData.isNumber()"
+        },
+        "$diger": {
+          ".validate": false
+        }
+      }
+    }
+  }
+}
