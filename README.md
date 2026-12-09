@@ -65,3 +65,6 @@ Cloud Firestore kullanmak isterseniz ayarı `"firestore"` yapın ve `firestore.r
 ## İçeriği güncelleme
 
 Madde metinleri `index.html` içinde `const VERI = …` satırındadır. Belgeler değişirse verinin yeniden üretilmesi gerekir; bunun için `veri.json` dosyasını düzenleyip `index.html` içindeki aynı satıra yapıştırabilirsiniz.
+
+## Giriş linki
+https://seyitalikara.github.io/bilimsel-katsayilar/#katsayilar
