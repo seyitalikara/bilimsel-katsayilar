@@ -1,0 +1,78 @@
+rules_version = '2';
+// Bilimsel Sabitler ve Katsayılar — ödev seçim sitesi için Firestore güvenlik kuralları.
+// ÖNEMLİ: Aşağıdaki listeye kendi e-posta adresinizi yazın. Aynı adresi index.html içindeki
+// ADMIN_EMAILS listesine de ekleyin. Yönetim yetkisini gerçekte bu dosya belirler.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email.lower() in ['ornek.hoca@universite.edu.tr'];
+    }
+    function signedIn() { return request.auth != null; }
+
+    // Yönetici seçim dönemini kapatırsa öğrenci kayıt ekleyemez/güncelleyemez.
+    function secimAcik() {
+      let p = /databases/$(database)/documents/ayarlar/genel;
+      return !exists(p) || get(p).data.secimAcik != false;
+    }
+
+    // Öğrencinin yazabileceği alanların biçim denetimi
+    function gecerliOgrenciAlanlari(d) {
+      return d.ad is string && d.ad.size() >= 2 && d.ad.size() <= 80
+        && d.ogrenciNo is string && d.ogrenciNo.size() >= 1 && d.ogrenciNo.size() <= 20
+        && d.konuId is string && d.konuId.size() <= 20
+        && d.konuBaslik is string && d.konuBaslik.size() <= 200
+        && d.maddeler is list && d.maddeler.size() <= 20
+        && d.not is string && d.not.size() <= 2000;
+    }
+
+    // Öğrenci seçimleri: belge kimliği = öğrencinin Firebase uid'i
+    match /secimler/{uid} {
+      allow read: if isAdmin() || (signedIn() && request.auth.uid == uid);
+
+      // Öğrenci yalnızca kendi kaydını, "beklemede" durumunda ve yönetici alanları olmadan oluşturabilir.
+      allow create: if isAdmin() || (
+        signedIn() && request.auth.uid == uid && secimAcik()
+        && request.resource.data.keys().hasOnly(
+             ['uid','email','ad','ogrenciNo','konuId','konuBaslik','maddeler','not','durum','olusturma','guncelleme'])
+        && request.resource.data.uid == uid
+        && request.resource.data.email == request.auth.token.email
+        && request.resource.data.durum == 'beklemede'
+        && gecerliOgrenciAlanlari(request.resource.data));
+
+      // Öğrenci, kaydı yalnızca "beklemede" iken ve yalnızca kendi alanlarını değiştirebilir.
+      // durum, atananKonuId ve ogretmenNotu yalnızca yöneticiye açıktır.
+      allow update: if isAdmin() || (
+        signedIn() && request.auth.uid == uid && secimAcik()
+        && resource.data.durum == 'beklemede'
+        && request.resource.data.diff(resource.data).affectedKeys()
+             .hasOnly(['ad','ogrenciNo','konuId','konuBaslik','maddeler','not','guncelleme'])
+        && gecerliOgrenciAlanlari(request.resource.data));
+
+      allow delete: if isAdmin();
+    }
+
+    // Yöneticinin e-postaya atadığı görevler: belge kimliği = küçük harfli e-posta
+    match /atamalar/{email} {
+      allow read: if isAdmin() || (signedIn() && request.auth.token.email.lower() == email);
+      allow write: if isAdmin();
+    }
+
+    // Konu havuzu ve genel ayarlar herkese açık okunur, yalnızca yönetici yazar.
+    match /konular/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /ayarlar/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Diğer her şey kapalı
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

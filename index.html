@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bilimsel Sabitler ve Katsayılar · Makine Mühendisliği ve Biyomimetik</title>
+<meta name="description" content="52 bilimsel sabit ve katsayı: formüller, çıkarımlar, makine mühendisliği ve biyomimetik çalışma alanları, öğrenci ödev seçimi.">
+<style>
+:root{
+  --ink:#1c2b36; --muted:#5b6b78; --line:#d9e1e7; --bg:#f6f8fa; --card:#fff;
+  --blue:#183F57; --blue2:#17517C; --blueL:#e2eaf0;
+  --green:#2E6B45; --greenL:#eef6f0; --greenM:#d9eddf;
+  --amber:#8a5a00; --amberL:#fff4dc; --red:#9b2c2c; --redL:#fde8e8;
+  --radius:10px; --shadow:0 1px 2px rgba(16,32,48,.06),0 4px 14px rgba(16,32,48,.06);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;font-size:15px}
+.math{font-family:"Cambria Math","STIX Two Math","Latin Modern Math",Cambria,Georgia,serif;color:var(--blue)}
+a{color:var(--blue2)}
+button,input,select,textarea{font:inherit;color:inherit}
+header.top{background:var(--blue);color:#fff}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.top .wrap{display:flex;align-items:center;gap:16px;padding-top:18px;padding-bottom:0;flex-wrap:wrap}
+.brand h1{font-size:20px;margin:0;font-weight:650;letter-spacing:.2px}
+.brand p{margin:2px 0 0;font-size:13px;opacity:.8}
+.userbox{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:13px}
+.userbox .who{opacity:.9}
+nav.tabs{display:flex;gap:4px;margin-top:14px;width:100%;overflow-x:auto}
+nav.tabs button{background:transparent;border:0;color:#cfe0ec;padding:10px 14px;border-radius:8px 8px 0 0;cursor:pointer;white-space:nowrap;font-weight:550}
+nav.tabs button[aria-selected=true]{background:var(--bg);color:var(--blue)}
+nav.tabs button:hover:not([aria-selected=true]){color:#fff;background:rgba(255,255,255,.08)}
+main{padding:22px 0 60px}
+.banner{border-radius:var(--radius);padding:10px 14px;margin-bottom:16px;font-size:14px}
+.banner.demo{background:var(--amberL);color:var(--amber);border:1px solid #f0d9a6}
+.banner.info{background:var(--blueL);color:var(--blue);border:1px solid #c9d8e4}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 12px;cursor:pointer;font-weight:550;font-size:14px}
+.btn:hover{border-color:#b7c5d0}
+.btn.primary{background:var(--blue2);border-color:var(--blue2);color:#fff}
+.btn.primary:hover{background:var(--blue)}
+.btn.green{background:var(--green);border-color:var(--green);color:#fff}
+.btn.danger{color:var(--red);border-color:#e7c3c3}
+.btn.small{padding:4px 9px;font-size:13px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.top .btn{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.25);color:#fff}
+.top .btn:hover{background:rgba(255,255,255,.2)}
+/* arama */
+.searchbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.searchbar .q{flex:1 1 340px;position:relative}
+.searchbar input[type=search]{width:100%;padding:11px 14px 11px 38px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:15px}
+.searchbar input[type=search]:focus{outline:2px solid #9cc0dc;border-color:#9cc0dc}
+.searchbar .q svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);opacity:.5}
+select.f{padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 11px;font-size:13px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--blue2);border-color:var(--blue2);color:#fff}
+.count{color:var(--muted);font-size:13px;margin:-4px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow);cursor:pointer;display:flex;flex-direction:column;gap:8px;transition:transform .08s, border-color .08s;text-align:left}
+.card:hover{border-color:#a9bfd0;transform:translateY(-1px)}
+.card .no{font-size:12px;color:var(--muted);font-weight:600}
+.card h3{margin:0;font-size:16px;line-height:1.3}
+.card .val{font-size:14px}
+.card .meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:4px}
+.badge{font-size:12px;border-radius:6px;padding:2px 8px;white-space:nowrap}
+.b-mm3{background:#d6e4f0;color:var(--blue)} .b-mm2{background:#eaf1f7;color:var(--blue)} .b-mm1{background:#f1f3f5;color:var(--muted)}
+.b-bioYüksek{background:var(--greenM);color:var(--green)} .b-bioOrta{background:var(--greenL);color:var(--green)} .b-bioDüşük{background:#f1f3f5;color:var(--muted)}
+.b-cat{background:#f1f3f5;color:#44535f}
+.area{font-size:13px;color:var(--green)}
+mark{background:#fff0a8;padding:0 1px;border-radius:2px}
+.empty{padding:40px;text-align:center;color:var(--muted);background:#fff;border:1px dashed var(--line);border-radius:var(--radius)}
+/* detay */
+.overlay{position:fixed;inset:0;background:rgba(16,32,48,.45);display:none;align-items:flex-start;justify-content:center;padding:40px 16px;overflow:auto;z-index:50}
+.overlay.open{display:flex}
+.sheet{background:#fff;border-radius:14px;max-width:820px;width:100%;padding:24px 28px;box-shadow:0 20px 60px rgba(0,0,0,.25);position:relative}
+.sheet .close{position:absolute;right:14px;top:12px}
+.sheet h2{margin:0 0 4px;font-size:22px}
+.sheet .sub{color:var(--muted);font-size:13px;margin-bottom:14px}
+.sec{margin:16px 0}
+.sec h4{margin:0 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted)}
+.formula{background:var(--blueL);border-radius:8px;padding:10px 14px;font-size:17px}
+ol.steps{margin:0;padding-left:22px} ol.steps li{margin:4px 0}
+.biobox{background:var(--greenL);border-left:4px solid #3C8D5A;border-radius:6px;padding:12px 14px}
+.biobox b{color:var(--green)}
+.related{display:flex;gap:8px;flex-wrap:wrap}
+/* konular */
+.topic{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px}
+.topic h3{margin:0;font-size:16px}
+.topic p{margin:0;font-size:14px}
+.topic .refs{display:flex;gap:6px;flex-wrap:wrap}
+.refchip{border:1px solid #c9d8e4;background:var(--blueL);color:var(--blue);border-radius:6px;padding:2px 8px;font-size:12px;cursor:pointer}
+.topic .foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.closed{opacity:.6}
+/* formlar */
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);margin-bottom:16px}
+.panel h2{margin:0 0 12px;font-size:18px}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}
+.form .full{grid-column:1/-1}
+.form label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;color:#3a4a56}
+.form input,.form select,.form textarea{border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-weight:400;background:#fff}
+.form textarea{min-height:90px;resize:vertical}
+.checks{display:flex;gap:6px;flex-wrap:wrap}
+.checks label{flex-direction:row;align-items:center;gap:5px;font-weight:400;border:1px solid var(--line);border-radius:6px;padding:3px 8px;cursor:pointer}
+.status{display:inline-block;border-radius:6px;padding:3px 10px;font-weight:600;font-size:13px}
+.s-beklemede{background:var(--amberL);color:var(--amber)} .s-onaylandi{background:var(--greenM);color:var(--green)} .s-reddedildi{background:var(--redL);color:var(--red)}
+.note{background:#f6f8fa;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:14px}
+.msg{font-size:14px;margin-top:8px}
+.msg.ok{color:var(--green)} .msg.err{color:var(--red)}
+/* yönetim tablosu */
+.tablewrap{overflow-x:auto}
+table.adm{border-collapse:collapse;width:100%;font-size:13px}
+table.adm th,table.adm td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+table.adm th{background:var(--blueL);color:var(--blue);position:sticky;top:0}
+table.adm select,table.adm textarea,table.adm input{border:1px solid var(--line);border-radius:6px;padding:4px 6px;font-size:13px;width:100%}
+table.adm textarea{min-height:44px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+.stat{background:#f6f8fa;border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:13px;display:flex;justify-content:space-between;gap:8px}
+.stat b{color:var(--blue)}
+footer{color:var(--muted);font-size:12px;text-align:center;padding:20px}
+.hidden{display:none!important}
+@media (max-width:640px){.form{grid-template-columns:1fr}.sheet{padding:18px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <h1>Bilimsel Sabitler ve Katsayılar</h1>
+      <p>Makine mühendisliği ve biyomimetik çalışma rehberi · 52 madde</p>
+    </div>
+    <div class="userbox" id="userbox"></div>
+    <nav class="tabs" role="tablist">
+      <button role="tab" data-tab="katsayilar" aria-selected="true">Katsayılar</button>
+      <button role="tab" data-tab="konular" aria-selected="false">Konu havuzu</button>
+      <button role="tab" data-tab="secim" aria-selected="false">Ödev seçimim</button>
+      <button role="tab" data-tab="belgeler" aria-selected="false">Belgeler</button>
+      <button role="tab" data-tab="yonetim" aria-selected="false" class="hidden" id="tabAdmin">Yönetim</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div id="modeBanner"></div>
+  <div id="duyuru"></div>
+
+  <!-- KATSAYILAR -->
+  <section id="v-katsayilar">
+    <div class="searchbar">
+      <div class="q">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="search" id="q" placeholder="Ara: formül, sembol, kullanım alanı… (ör. sürükleme, Reynolds, lotus, σ, ısı)" autocomplete="off">
+      </div>
+      <select class="f" id="fMM" aria-label="Makine mühendisliği kullanımı">
+        <option value="0">Makine müh.: tümü</option>
+        <option value="3">●●● Çok sık</option>
+        <option value="2">●● ve üstü</option>
+      </select>
+      <select class="f" id="fBio" aria-label="Biyomimetik potansiyel">
+        <option value="">Biyomimetik: tümü</option>
+        <option value="Yüksek">Yalnız Yüksek</option>
+        <option value="Orta">Orta ve üstü</option>
+      </select>
+      <select class="f" id="fSort" aria-label="Sıralama">
+        <option value="no">Sıra: madde no</option>
+        <option value="mm">Sıra: makine müh.</option>
+        <option value="bio">Sıra: biyomimetik</option>
+      </select>
+    </div>
+    <div class="chips" id="cats"></div>
+    <div class="count" id="count"></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <!-- KONULAR -->
+  <section id="v-konular" class="hidden">
+    <div class="banner info">Bir çalışma alanı seçin, ilgili maddeleri okuyun ve örnek soruyu kendi probleminize uyarlayın. “Bu konuyu seç” düğmesi sizi seçim formuna götürür.</div>
+    <div class="searchbar"><div class="q">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" id="qt" placeholder="Konularda ara…" autocomplete="off"></div></div>
+    <div class="grid" id="topics"></div>
+  </section>
+
+  <!-- SEÇİM -->
+  <section id="v-secim" class="hidden"><div id="secimBody"></div></section>
+
+  <!-- BELGELER -->
+  <section id="v-belgeler" class="hidden">
+    <div class="panel">
+      <h2>Ders belgeleri</h2>
+      <p>Sitedeki içerik bu iki belgeden alınmıştır. Belgeleri indirip çevrimdışı okuyabilirsiniz.</p>
+      <ul>
+        <li><a href="belgeler/Bilimsel_Sabitler_ve_Katsayilar_MM_Biyomimetik.docx">Bilimsel sabitler ve katsayılar (tablolar, değerlendirme, konu havuzu)</a></li>
+        <li><a href="belgeler/Bilimsel_Sabitler_ve_Katsayilar_Formul_Cikarimlari_MM_Biyomimetik.docx">Formüller, çıkarım adımları, kullanım örnekleri ve kaynaklar</a></li>
+      </ul>
+      <h2 style="margin-top:20px">Ödev yönergesi</h2>
+      <ol>
+        <li>İncelediğiniz canlıyı ve çözdüğü problemi tanımlayın.</li>
+        <li>Bu çözümün işlevsel ilkesini bir katsayı veya boyutsuz sayıyla ifade edin. Formülün hangi denklemde yer aldığını, birimini ve değerinin nereden geldiğini (tanım, ölçüm, model) açıklayın.</li>
+        <li>Doğal sistem ile mühendislik sisteminin bu büyüklük açısından benzer olup olmadığını kontrol edin (ör. aynı Re veya St aralığı).</li>
+        <li>Aktarımın sınırlarını tartışın. Biyolojik iddiaları en az bir hakemli kaynakla destekleyin.</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- YÖNETİM -->
+  <section id="v-yonetim" class="hidden"><div id="adminBody"></div></section>
+</main>
+
+<div class="overlay" id="ov" role="dialog" aria-modal="true"><div class="sheet" id="sheet"></div></div>
+<footer>Bilimsel sabitler ve katsayılar · ders materyali</footer>
+
+<script>
+/* =====================================================================
+   AYARLAR — Firebase'i bağlamak için yalnızca bu bölümü düzenleyin.
+   FIREBASE_CONFIG null kaldığı sürece site DEMO modunda çalışır:
+   veriler yalnızca bu tarayıcıda saklanır.
+   ===================================================================== */
+const FIREBASE_CONFIG = null;
+/* Örnek:
+const FIREBASE_CONFIG = {
+  apiKey: "AIza...",
+  authDomain: "proje-adi.firebaseapp.com",
+  projectId: "proje-adi",
+  storageBucket: "proje-adi.appspot.com",
+  messagingSenderId: "1234567890",
+  appId: "1:1234567890:web:abcdef"
+};
+*/
+// Yönetim paneli bu e-postalara görünür. GERÇEK güvenlik firestore.rules dosyasındadır;
+// aynı adresi oraya da yazmalısınız.
+const ADMIN_EMAILS = ["ornek.hoca@universite.edu.tr"];
+const FIREBASE_VERSION = "10.12.2";
+/* ===================================================================== */
+
+const VERI = {"maddeler":[{"no":1,"ad":"Pi, π","deger":"3,14159265…","anlam":"Öklid geometrisinde çember çevresinin çapına oranı.","kategori":"Matematik ve uygulamalı matematik","adim":["Öklid düzleminde bütün çemberler benzerdir. Çapı k kat büyütmek çevreyi de k kat büyütür, dolayısıyla C/d değişmez.","Birim çemberin içine ve dışına düzgün n-gen çizilirse çevrelerden n·sin(π/n) < π < n·tan(π/n) sınırları elde edilir. Açılar radyanla yazılmıştır.","Ölçümü π’yi önceden bilmeden yapmak için içteki düzgün altıgenin kenarını 1 alın. Kenar sayısını iki katına çıkarırken Pisagor ile s₂ₙ = √(2 − 2√(1 − sₙ²/4)) bulunur. Alt sınır n·sₙ/2, üst sınır n·sₙ/[2√(1 − sₙ²/4)] olur. n = 96 için yaklaşık 3,14103 < π < 3,14272."],"temel":"π = C/d = C/(2r). Burada C çevre, d çap ve r yarıçaptır.","kullanim":"Daireyi ince halkalara ayırırsak A = ∫₀ʳ 2πu du = πr² çıkar. Tam dönüş 2π radyandır, bu yüzden açısal frekans ω = 2πν ve ℏ = h/(2π) bağıntıları da aynı sabiti içerir.","mm":3,"bio":"Orta","biyoBag":"Dal, gövde, damar ve kemik gibi doğal yapıların çoğu yaklaşık dairesel kesitlidir. Bu yapıların kesit alanı, eylemsizlik momenti (I = πd⁴/64) ve boru akışı (Hagen–Poiseuille) hesapları π içerir. Filotaksi ve sarmal büyüme açıları radyanla ifade edilirken de π kullanılır.","alanlar":"Bitki gövdesi esinli içi boş kiriş ve borularda eğilme rijitliği; damar esinli mikrokanal akış hesapları.","kisaAlan":"Dairesel kesitli doğal yapıların kesit ve akış hesapları"},{"no":2,"ad":"Euler sayısı, e","deger":"2,71828183…","anlam":"Doğal logaritmanın ve sürekli üstel değişimin tabanı.","kategori":"Matematik ve uygulamalı matematik","adim":["Başlangıç değeri 1 olan ve y′ = y koşulunu sağlayan büyümeyi düşünün.","Bir birim zamanı n eşit parçaya bölün. Euler adımıyla her parçada y değeri yaklaşık 1 + 1/n ile çarpılır.","Adımlar küçüldükçe birim zaman sonundaki değer e’ye yaklaşır. Aynı çözümün Taylor açılımında x = 1 alınması faktöriyel serisini verir."],"temel":"e = limₙ→∞(1 + 1/n)ⁿ = Σₙ₌₀∞ 1/n! ≈ 2,71828.","kullanim":"Sabit oransal büyüme veya azalma y = y₀eᵏᵗ ile ifade edilir. Kimyasal bozunma, sınırsız popülasyon büyümesi ve sönümlü hareket örnektir.","mm":3,"bio":"Orta","biyoBag":"Biyolojik dokuların viskoelastik gevşemesi, ısıl dengeye yaklaşım ve sönümlü titreşimler üstel fonksiyonlarla modellenir. Biyoesinli bir malzemenin gevşeme süresi τ, σ(t) = σ₀e^(−t/τ) eğrisine uydurularak bulunur.","alanlar":"Doku benzeri hidrojellerde gerilme gevşemesi; biyoesinli darbe emicilerde sönüm eğrisinin analizi.","kisaAlan":"Viskoelastik gevşeme ve sönüm eğrileri"},{"no":3,"ad":"Altın oran, φ","deger":"(1 + √5)/2 ≈ 1,618034","anlam":"Ardışık Fibonacci terimleri oranının limiti. Bir şeklin sarmal görünmesi bu orana uyduğunu göstermez.","kategori":"Matematik ve uygulamalı matematik","adim":["Uzun parça a, kısa parça b olsun. Bütünün uzun parçaya oranını uzun parçanın kısa parçaya oranına eşitleyin, (a + b)/a = a/b.","x = a/b yazınca x = 1 + 1/x, dolayısıyla x² − x − 1 = 0.","Uzunluk oranı pozitif olduğu için pozitif kök seçilir."],"temel":"φ = (1 + √5)/2 ≈ 1,61803.","kullanim":"Ardışık Fibonacci terimlerinin oranı yakınsadığında Fₙ₊₁/Fₙ = 1 + Fₙ₋₁/Fₙ aynı pozitif köke götürür. Bir doğal şekille bağlantı kurmak için hangi uzunlukların ölçüldüğünü belirtmek gerekir.","mm":1,"bio":"Orta","biyoBag":"Bitkilerde ardışık yaprak veya tohumlar arasındaki ıraksama açısı çoğu türde altın açıya, 360°(1 − 1/φ) ≈ 137,5°'ye yakındır. Ayçiçeği tohum dizilimi örnek alınarak heliostat alanı yerleşimi optimize edilmiştir (Noone vd., 2012). Her sarmal biçim φ'ye uymaz; öğrenci bağlantıyı ölçümle göstermelidir.","alanlar":"Filotaksi esinli güneş paneli/heliostat yerleşimi; tohum dizilimi esinli sensör veya delik yerleşimi.","kisaAlan":"Filotaksi ve altın açı esinli yerleşim"},{"no":4,"ad":"Sanal birim, i","deger":"i² = −1","anlam":"Karmaşık sayıların temel birimi. Dalga ve titreşim hesaplarında fazı ifade etmeye yardımcı olur.","kategori":"Matematik ve uygulamalı matematik","adim":["x² + 1 = 0 denkleminin köklerini temsil etmek için reel sayıları genişletin.","i² = −1 kuralından i’nin kuvvetleri 1, i, −1, −i olarak döner.","Üstel seride çift kuvvetleri topladığınızda kosinüs, tek kuvvetleri topladığınızda i ile çarpılmış sinüs çıkar."],"temel":"i² = −1 ve eⁱᶿ = cos θ + i sin θ.","kullanim":"A·exp(iωt) ifadesinin reel kısmı, A reelken A cos(ωt) verir. Faz ve genliği tek ifadede taşımak dalga ve titreşim analizini kolaylaştırır.","mm":3,"bio":"Orta","biyoBag":"Biyolojik malzemelerin dinamik davranışı karmaşık modülle, E* = E′ + iE″, tanımlanır. E′ depolanan, E″ sönümlenen enerjiyi gösterir. Böcek uçuş kası ve kanat sistemlerinin rezonans analizi de karmaşık gösterimle yapılır.","alanlar":"Biyolojik veya biyoesinli malzemelerde dinamik mekanik analiz (DMA); kanat ve kılcal sensör rezonans analizi.","kisaAlan":"Karmaşık modül ve rezonans analizi"},{"no":5,"ad":"Euler–Mascheroni sabiti, γ","deger":"0,57721566…","anlam":"İlk n harmonik terimin toplamından ln(n) çıkarıldığında, n büyüdükçe yaklaşılan değer.","kategori":"Matematik ve uygulamalı matematik","adim":["f(x) = 1/x eğrisi altında 1’den n’ye kadar olan alan ln n’dir.","Hₙ, yükseklikleri 1/k olan birim genişlikli dikdörtgenlerin toplamıdır.","Hₙ − ln n pozitiftir ve azalır. Çünkü ln(1 + 1/n), 1/(n+1)’den büyüktür. Bu nedenle fark bir limite yaklaşır."],"temel":"γ = limₙ→∞(Hₙ − ln n), Hₙ = 1 + 1/2 + … + 1/n.","kullanim":"γ ≈ 0,57721566 olur. Büyük n için Hₙ ≈ ln n + γ yaklaşımında toplama ait sabit düzeltmeyi verir.","mm":1,"bio":"Düşük","biyoBag":"Biyomimetikle doğrudan bir bağlantısı yoktur. Harmonik seriler algoritmaların hesap maliyeti analizinde ortaya çıkar.","alanlar":"Biyomimetik ödev için önerilmez; matematik odaklı ödevlerde kullanılabilir.","kisaAlan":"Doğrudan bağlantı yok"},{"no":6,"ad":"Binom katsayısı","deger":"5’in 2’li kombinasyonu = 10","anlam":"Beş öğeden sırasız iki öğe seçmenin yollarını sayar. Aynı sayı (1 + x)⁵ açılımındaki x² katsayısıdır.","kategori":"Matematik ve uygulamalı matematik","adim":["Farklı n öğeden sıralı k seçim için n(n−1)…(n−k+1) olasılık vardır.","Her k’lı grup kendi içinde k! kez sayılmıştır. Bu yüzden k!’ye bölünür.","(a+b)ⁿ açılımında hangi k çarpandan b seçileceğini saymak aynı hesabı verir."],"temel":"C(n,k) = n!/[k!(n−k)!], 0 ≤ k ≤ n.","kullanim":"C(5,2) = 5·4/2 = 10. Bağımsız Bernoulli denemelerinde tam k başarı olasılığı C(n,k)pᵏ(1−p)ⁿ⁻ᵏ biçimindedir.","mm":2,"bio":"Orta","biyoBag":"Biyomimetik tasarımda, doğadan seçilen stratejiler ve tasarım parametreleri birleştirilerek kombinasyonlar oluşturulur. Deney tasarımında kaç farklı numune veya parametre seti gerektiği binom katsayısıyla sayılır. n bileşenden k tanesinin çalışmasını gerektiren sistemlerin güvenilirliği de aynı katsayıyı içerir.","alanlar":"Morfolojik tasarım matrisi ile biyolojik çözüm kombinasyonlarının taranması; deney tasarımı; yedekli sistem güvenilirliği.","kisaAlan":"Deney tasarımı ve kombinasyon sayımı"},{"no":7,"ad":"Fraktal boyut, D","deger":"Koch eğrisi için ln(4)/ln(3) ≈ 1,262","anlam":"Ölçek küçüldükçe geometrik ayrıntının nasıl arttığını ifade eder. Değeri incelenen yapıya bağlıdır.","kategori":"Matematik ve uygulamalı matematik","adim":["Yapının N kopyasının her biri s kat küçülsün.","Boyuta göre ölçeklenen toplamın korunması N·sᴰ = 1 denklemini verir.","Logaritma alınarak D bulunur. Koch eğrisinde bir doğru parçası, her biri 1/3 uzunlukta dört parçaya dönüşür."],"temel":"Tam özbenzer yapılarda D = ln N / ln(1/s). N parça sayısı, s her parçanın ölçek oranıdır.","kullanim":"Koch eğrisinde D = ln 4/ln 3 ≈ 1,262. Ölçülen doğal şekiller için kutu sayımında log N(ε) ile log(1/ε) arasındaki eğim belirli bir ölçek aralığında tahmin edilir.","mm":2,"bio":"Yüksek","biyoBag":"Akciğer bronşları, kan damarları, yaprak damarları ve kök sistemleri belirli ölçek aralıklarında fraktala benzer dallanma gösterir. Bu dallanmalar ısı alıcı, akış dağıtıcı ve yakıt hücresi kanal tasarımlarına esin kaynağı olmuştur. Kutu sayımı yöntemiyle yüzey pürüzlülüğü de karakterize edilebilir.","alanlar":"Yaprak damarı esinli soğutma kanalları; fraktal anten ve ısı alıcılar; doğal ve yapay yüzeylerin fraktal boyutunun ölçümü.","kisaAlan":"Fraktal dallanma esinli kanal ve ısı alıcılar"},{"no":8,"ad":"Işık hızı, c","deger":"299 792 458 m/s (kesin)","anlam":"Vakumda ışığın yayılma hızı.","kategori":"Fizik, termodinamik ve kozmoloji","adim":["Bir dalga bir periyotta bir dalga boyu ilerlediğinden v = λν.","Maxwell denklemleri vakumda katsayısı μ₀ε₀ olan bir dalga denklemi verir. Dalga denkleminin standart biçimiyle karşılaştırınca hız 1/√(μ₀ε₀) çıkar.","SI metreyi tanımlarken c’nin sayısal değerini sabitler."],"temel":"c = 299 792 458 m/s (SI’da kesin). Vakumda c = λν = 1/√(μ₀ε₀).","kullanim":"Vakumda 600 nm ışığın frekansı yaklaşık 5,00 × 10¹⁴ Hz’dir. Bir ortamda aynı frekanstaki dalganın yayılma hızı ve dalga boyu değişebilir.","mm":1,"bio":"Orta","biyoBag":"Morpho kelebeği ve bazı böceklerdeki yapısal renk, ışığın dalga boyuna yakın nano yapılarla girişimiyle oluşur. Güve gözündeki nano çıkıntılar yansımayı azaltır. Bu yapılar tasarlanırken λ = c/ν ve kırılma indisi kullanılır.","alanlar":"Güve gözü esinli yansıma önleyici yüzeyler; pigmentsiz yapısal renkli kaplamalar.","kisaAlan":"Yapısal renk ve yansıma önleyici yüzeyler"},{"no":9,"ad":"Kütleçekim sabiti, G","deger":"≈ 6,67430 × 10⁻¹¹ m³/(kg s²)","anlam":"Newton’un yasasında kütleçekim kuvvetinin ölçeği.","kategori":"Fizik, termodinamik ve kozmoloji","adim":["Newton modelinde kuvvet kütlelerin çarpımıyla artar ve uzaklığın karesiyle azalır.","Bu orantıyı eşitliğe çeviren katsayı G’dir.","Burulma terazisinde denge torku κθ’den geometri yardımıyla çekim kuvveti bulunur. Sonra G = Fr²/(m₁m₂) hesaplanır. Gerçek düzende bütün kütle çiftlerinin torku hesaba katılır."],"temel":"F = Gm₁m₂/r². Burada r noktasal kütlelerin merkezleri arasındaki uzaklıktır.","kullanim":"G ≈ 6,67430 × 10⁻¹¹ m³/(kg s²). Cavendish’in tarihsel deneyi Dünya’nın ortalama yoğunluğunu belirlemeyi amaçlıyordu. Benzer ölçümler bugün G’yi belirlemek için kullanılır.","mm":1,"bio":"Düşük","biyoBag":"Biyomekanikte kütleçekim sabiti G yerine yerçekimi ivmesi g kullanılır (örneğin Froude sayısı, madde 51). G'nin biyomimetik bir uygulaması pek yoktur.","alanlar":"Biyomimetik ödev için önerilmez.","kisaAlan":"Doğrudan bağlantı yok"},{"no":10,"ad":"Planck sabiti, h","deger":"6,62607015 × 10⁻³⁴ J s (kesin)","anlam":"Foton enerjisini frekansına bağlar, E = hν.","kategori":"Fizik, termodinamik ve kozmoloji","adim":["Planck kara cisim modeli için frekansı ν olan osilatörlerin enerjisini hν aralıklarıyla ele aldı.","Foton modelinde aynı çarpan tek fotonun enerjisini verir.","Fotoelektrik deneyde eVstop = hν − Φ bağıntısından durdurma geriliminin frekansa göre eğimi h/e olur. Φ metalin iş fonksiyonudur."],"temel":"E = hν. SI’da h = 6,62607015 × 10⁻³⁴ J s (kesin).","kullanim":"Frekans arttıkça tek fotonun enerjisi artar. Foton enerjisi dalga boyuyla E = hc/λ olarak da hesaplanabilir.","mm":1,"bio":"Orta","biyoBag":"Fotosentez, belirli dalga boyundaki fotonların enerjisini kimyasal enerjiye dönüştürür. Yapay fotosentez ve fotokatalitik yüzey tasarımında foton enerjisi E = hc/λ ile hesaplanır.","alanlar":"Yapay fotosentez ve fotokatalitik kaplamalar; yaprak esinli güneş enerjisi toplayıcıları.","kisaAlan":"Yapay fotosentez ve foton enerjisi"},{"no":11,"ad":"İndirgenmiş Planck sabiti, ℏ","deger":"h/(2π) ≈ 1,054572 × 10⁻³⁴ J s","anlam":"Foton enerjisini açısal frekansa bağlar, E = ℏω.","kategori":"Fizik, termodinamik ve kozmoloji","adim":["Frekans ν saniyedeki çevrim sayısıdır.","Her çevrim 2π radyan olduğu için ω = 2πν.","E = hν denklemine ν = ω/(2π) yazılınca E = ℏω elde edilir."],"temel":"ℏ = h/(2π) ≈ 1,054572 × 10⁻³⁴ J s.","kullanim":"Kuantum mekaniğinde iℏ∂ψ/∂t = Ĥψ denklemi ve Δx·Δp ≥ ℏ/2 belirsizlik bağıntısı aynı gösterimi kullanır.","mm":1,"bio":"Düşük","biyoBag":"Kuantum ölçeğindeki biyolojik süreçlerle (örneğin fotosentezde enerji aktarımı) ilgili ileri düzey çalışmalar dışında doğrudan kullanılmaz.","alanlar":"Lisans düzeyi biyomimetik ödev için önerilmez.","kisaAlan":"Doğrudan bağlantı yok"},{"no":12,"ad":"Temel elektrik yükü, e","deger":"1,602176634 × 10⁻¹⁹ C (kesin)","anlam":"Proton +e, elektron −e yüke sahiptir.","kategori":"Fizik, termodinamik ve kozmoloji","adim":["Yağ damlası deneyinde damlanın etkin ağırlığı ve uygulanan elektrik kuvveti karşılaştırılır.","Denge durumunda yük büyüklüğü, etkin ağırlığın elektrik alan büyüklüğüne bölünmesiyle elde edilir.","Çok sayıda damlanın yükleri ortak küçük bir değerin tam sayı katları biçiminde kümelenir."],"temel":"e = 1,602176634 × 10⁻¹⁹ C (SI’da kesin). Elektron yükü −e’dir.","kullanim":"Yük sayımlarında q = ze kullanılır. Örneğin iki elektron yitirmiş bir iyonun yükü +2e’dir. Faraday sabitinde bu ölçek mol düzeyine taşınır.","mm":1,"bio":"Orta","biyoBag":"Sinir iletimi ve elektrik balıklarındaki elektrik üretimi iyon akışına dayanır. Elektrikli yılan balığı esinli, üst üste dizilmiş hidrojellerden oluşan yumuşak bir güç kaynağı geliştirilmiştir (Schroeder vd., 2017). Yük hesapları q = ze ile yapılır.","alanlar":"Elektrik balığı esinli hidrojel güç kaynakları; iyonik yumuşak eyleyiciler.","kisaAlan":"İyonik güç kaynakları ve eyleyiciler"},{"no":13,"ad":"İnce yapı sabiti, α","deger":"≈ 0,00729735 (birimsiz)","anlam":"Elektromanyetik etkileşimin şiddetini ifade eder.","kategori":"Fizik, termodinamik ve kozmoloji","adim":["İki temel yükün aralarındaki r uzaklığında Coulomb enerji ölçeği e²/(4πε₀r) olur.","Aynı uzaklık için ℏc/r kuantum-görelilik enerji ölçeğini tanımlayın.","İlk ölçeği ikinciye bölünce r ve birimler sadeleşir. Böylece elektromanyetik bağlaşımı karşılaştıran α çıkar."],"temel":"α = e²/(4πε₀ℏc) ≈ 0,00729735.","kullanim":"Atomların ince yapı düzeltmelerinde ve kuantum elektrodinamiğinde kullanılır. Sayısal değeri hassas deneylere dayanan CODATA ayarlamalarıyla belirlenir.","mm":1,"bio":"Düşük","biyoBag":"Biyomimetikle doğrudan bir bağlantısı yoktur.","alanlar":"Biyomimetik ödev için önerilmez.","kisaAlan":"Doğrudan bağlantı yok"},{"no":14,"ad":"Vakumun elektriksel geçirgenliği, ε₀","deger":"≈ 8,854188 × 10⁻¹² F/m","anlam":"Coulomb yasasında elektrostatik kuvvetin ölçeğini belirleyen çarpanda yer alır.","kategori":"Fizik, termodinamik ve kozmoloji","adim":["Noktasal yük çevresinde küresel simetri nedeniyle E sabit büyüklükte ve radyaldir.","Gauss yasası E·4πr² = q/ε₀ verir. Bu alan ikinci bir yüke uygulandığında Coulomb yasası elde edilir.","α tanımında ℏ = h/(2π) yazıp ε₀ için çözün. Güncel SI’da e, h ve c kesin olduğundan ε₀ belirsizliği α’dan gelir."],"temel":"ε₀ = e²/(2αhc) ≈ 8,854188 × 10⁻¹² F/m.","kullanim":"Coulomb kuvvetinde ve saçak etkileri ihmal edilen vakumlu paralel levha sığacında C = ε₀A/d bağıntısında kullanılır.","mm":2,"bio":"Yüksek","biyoBag":"Yapay kas olarak kullanılan dielektrik elastomer eyleyicilerde elektrotlar arasındaki sıkıştırıcı basınç p = ε₀εᵣE² ile hesaplanır. Elektroyapışmalı tutucular ve deri esinli kapasitif dokunma sensörleri de aynı sabiti kullanır.","alanlar":"Dielektrik elastomer yapay kaslar; elektroyapışmalı robot tutucular; elektronik deri (e-skin) sensörleri.","kisaAlan":"Yapay kas, elektroyapışma, kapasitif sensör"},{"no":15,"ad":"Boltzmann sabiti, kᵦ","deger":"1,380649 × 10⁻²³ J/K (kesin)","anlam":"Sıcaklığı parçacık başına enerji ölçeğine bağlar.","kategori":"Fizik, termodinamik ve kozmoloji","adim":["İdeal gazı mol sayısıyla pV = nRT, parçacık sayısıyla pV = NkᵦT olarak yazın.","N = nNₐ olduğu için iki gösterim karşılaştırıldığında R = Nₐkᵦ çıkar.","Kinetik teoride pV = (2/3)N⟨Eöt⟩ olduğundan ortalama öteleme enerjisi (3/2)kᵦT olur."],"temel":"kᵦ = R/Nₐ = 1,380649 × 10⁻²³ J/K (SI’da kesin).","kullanim":"Bir enerji düzeyinin Boltzmann ağırlığı e^(−E/kᵦT) biçimindedir. kᵦT’nin enerji biriminde olması üssü boyutsuz yapar.","mm":2,"bio":"Orta","biyoBag":"Bakteri boyutundaki mikro yüzücüler ve moleküler motorlar ısıl dalgalanmalardan etkilenir. Küresel bir parçacığın difüzyon katsayısı Stokes–Einstein bağıntısıyla D = kᵦT/(6πμa) bulunur. MEMS sensörlerde ısıl gürültü de kᵦT ile ölçeklenir.","alanlar":"Bakteri esinli mikro robotlar; MEMS kıl sensörlerinde gürültü analizi.","kisaAlan":"Mikro yüzücüler ve ısıl gürültü"},{"no":16,"ad":"Avogadro sabiti, Nₐ","deger":"6,02214076 × 10²³ mol⁻¹ (kesin)","anlam":"Bir moldeki atom, molekül veya belirtilen başka bir varlığın sayısını verir.","kategori":"Fizik, termodinamik ve kozmoloji","adim":["Atom ya da molekül sayısı N ile madde miktarı n arasındaki orantıyı yazın.","SI’da bir molün içerdiği belirtilmiş temel varlık sayısı kesin tanımlanır.","Bir maddenin kütlesi m ve molar kütlesi M ise n = m/M kullanılarak N hesaplanır."],"temel":"Nₐ = 6,02214076 × 10²³ mol⁻¹ (SI’da kesin). N = nNₐ.","kullanim":"Örneğin 0,5 mol CO₂ yaklaşık 3,011 × 10²³ molekül içerir. Sayılan varlığın molekül mü, atom mu, iyon mu olduğu belirtilmelidir.","mm":1,"bio":"Düşük","biyoBag":"Biyoesinli malzeme sentezinde mol ve molekül sayısı hesaplarında dolaylı olarak kullanılır.","alanlar":"Biyomimetik ödevde yardımcı büyüklük olarak kullanılabilir.","kisaAlan":"Yardımcı büyüklük"},{"no":17,"ad":"Molar gaz sabiti, R","deger":"Nₐ kᵦ ≈ 8,314463 J/(mol K)","anlam":"İdeal gaz denkleminde pV = nRT bağıntısını kurar.","kategori":"Fizik, termodinamik ve kozmoloji","adim":["Mikroskobik ideal gaz denklemine pV = NkᵦT yazın.","N yerine nNₐ koyun.","pV = n(Nₐkᵦ)T ifadesinde mol başına sıcaklık-enerji çarpanı R olarak adlandırılır."],"temel":"R = Nₐkᵦ ≈ 8,314463 J/(mol K).","kullanim":"İdeal gaz hesabında ve Arrhenius denkleminde kullanılır. Bir mol ideal gaz 300 K ve 100 kPa’da yaklaşık 24,94 L hacim kaplar.","mm":3,"bio":"Orta","biyoBag":"Gaz çevrimleri ve basınçlı akışkan hesaplarında özgül gaz sabiti R/M kullanılır. Solunum sistemindeki gaz hacmi hesapları ve sıcaklığa bağlı biyolojik hızların Arrhenius modeli R içerir. Termit tümseği gibi doğal havalandırma sistemlerinde yoğunluk farkı ideal gaz bağıntısıyla hesaplanır.","alanlar":"Termit tümseği esinli doğal havalandırma; akciğer esinli gaz değişim cihazları.","kisaAlan":"Doğal havalandırma ve gaz değişimi"},{"no":18,"ad":"Stefan–Boltzmann sabiti, σ","deger":"≈ 5,670374 × 10⁻⁸ W/(m² K⁴)","anlam":"Kara cismin birim alan başına yaydığı güç σT⁴ ile verilir.","kategori":"Fizik, termodinamik ve kozmoloji","adim":["Stefan, ışınım ölçümlerinden T⁴ bağıntısını önerdi. Boltzmann daha sonra termodinamik ve ışınım basıncıyla T⁴ ölçeklenmesini çıkardı.","Modern hesapta Planck spektrumu Bν = (2hν³/c²)/[exp(hν/kᵦT) − 1] kullanılır. Birim yüzeyin yayıcılığı M = π∫₀∞ Bν dν olur. Buradaki π, yarımküre boyunca cos θ ağırlıklı açısal integralden gelir.","x = hν/(kᵦT) dönüşümüyle T⁴ integralin dışına çıkar. Kalan integral ∫₀∞ x³/(eˣ − 1) dx = π⁴/15 olur.","Bunu görmek için 1/(eˣ − 1) = Σₙ₌₁∞ exp(−nx) serisini kullanın. Her terimin integrali 6/n⁴ verir ve toplam 6ζ(4) = π⁴/15’tir. Böylece σ formülü elde edilir."],"temel":"M = σT⁴ ve σ = 2π⁵kᵦ⁴/(15h³c²) ≈ 5,670374 × 10⁻⁸ W/(m² K⁴).","kullanim":"Kara cisim 300 K’de yaklaşık 459 W/m² yayar. Bu brüt yayım gücüdür. Büyük izotermal çevreyle alışverişte gri yüzey için net güç εσA(Ts⁴ − Tç⁴) biçiminde modellenebilir. Sıcaklıklar kelvin cinsindendir.","mm":3,"bio":"Yüksek","biyoBag":"Sahra gümüş karıncasının üçgen kesitli kılları güneş ışığını yansıtır ve kızılötesinde ışınım yaymayı artırır (Shi vd., 2015). Bu ilke pasif ışınımsal soğutma kaplamalarına esin kaynağı olmuştur. Net soğutma gücü εσ(Tₛ⁴ − Tç⁴) ile hesaplanır.","alanlar":"Pasif ışınımsal soğutma kaplamaları; bina kabuğunda ısıl kontrol; hayvan kürkü ve tüy esinli ısıl yalıtım.","kisaAlan":"Pasif ışınımsal soğutma"},{"no":19,"ad":"Kozmolojik sabit, Λ","deger":"≈ 1,09 × 10⁻⁵² m⁻² (Planck 2018, temel ΛCDM)","anlam":"Bu modelde sabit karanlık enerji yoğunluğunu temsil eder.","kategori":"Fizik, termodinamik ve kozmoloji","adim":["Friedmann denkleminde kozmolojik sabitin genişleme hızının karesine katkısı Λc²/3’tür.","Bu katkıyı bugünkü H₀² değerine bölerek ΩΛ tanımlanır.","ΩΛ = Λc²/(3H₀²) eşitliği Λ için çözülür. H₀ = 67,4 km/(s Mpc) ≈ 2,18 × 10⁻¹⁸ s⁻¹ ve ΩΛ ≈ 0,685 ile Λ ≈ 1,09 × 10⁻⁵² m⁻² çıkar."],"temel":"Λ = 3H₀²ΩΛ/c².","kullanim":"Örnek değer Planck 2018 temel ΛCDM uyumuna dayanır. Genel görelilikte Einstein denklemlerine Λgμν terimi olarak girer ve bu modelde sabit vakum enerjisine karşılık gelir.","mm":1,"bio":"Düşük","biyoBag":"Biyomimetikle bağlantısı yoktur.","alanlar":"Biyomimetik ve makine mühendisliği ödevi için önerilmez.","kisaAlan":"Bağlantı yok"},{"no":20,"ad":"Faraday sabiti, F","deger":"Nₐe ≈ 96 485,33 C/mol","anlam":"Bir mol elektronun yük büyüklüğünü verir.","kategori":"Kimya ve fizikokimya","adim":["Bir elektronun yük büyüklüğü e’dir.","Bir mol elektron Nₐ elektron içerir.","Yükleri topladığınızda F elde edilir. nₑ mol elektron taşınıyorsa Q = nₑF."],"temel":"F = Nₐe ≈ 96 485,33 C/mol.","kullanim":"Elektrolizde sabit I akımı t süreyle uygulanırsa Q = It. Ürün başına z elektron gerektiğinde ve akım verimi %100 kabul edildiğinde ürün miktarı It/(zF) olur.","mm":2,"bio":"Orta","biyoBag":"Korozyon, elektrokaplama ve pil hesaplarında elektrot reaksiyonunun ne kadar yük gerektirdiği Q = nₑF ile bulunur. Biyoesinli enerji depolama sistemleri ve biyomineralizasyonu taklit eden elektrokimyasal kaplamalar aynı hesabı kullanır.","alanlar":"Biyoesinli korozyon önleyici kaplamalar; yumuşak (hidrojel) piller.","kisaAlan":"Elektrokimyasal kaplama ve piller"},{"no":21,"ad":"Aktivite katsayısı, γᵢ","deger":"Birimsiz. İdeal durumda 1.","anlam":"Bir bileşenin çözeltide ideal davranıştan ne kadar saptığını ifade eder.","kategori":"Kimya ve fizikokimya","adim":["İdeal karışımda derişim etkisini ln xᵢ ile ifade edin.","Gerçek karışım için kimyasal potansiyeldeki ek katkıyı μᵢᴱ = μᵢ − μᵢⁱᵈ olarak ayırın.","μᵢᴱ = RT ln γᵢ yazılırsa γᵢ = exp(μᵢᴱ/RT) çıkar."],"temel":"Mol kesri standardında aᵢ = γᵢxᵢ ve μᵢ = μᵢ° + RT ln aᵢ.","kullanim":"Denge ve faz hesaplarında kullanılır. İdeal davranışta γᵢ = 1’dir. Katsayının değeri bileşime, sıcaklığa ve seçilen standart hâle bağlıdır.","mm":1,"bio":"Düşük","biyoBag":"Kabuk ve kemik gibi biyomineral yapıların çözeltiden oluşumunu modellemek için kullanılır. İleri düzey bir konudur.","alanlar":"Biyomineralizasyon esinli kaplama sentezi (yüksek lisans düzeyi).","kisaAlan":"Biyomineralizasyon (ileri düzey)"},{"no":22,"ad":"Molar soğurma katsayısı, ε","deger":"A = εℓc. ℓ cm ve c mol/L ise ε birimi L/(mol cm).","anlam":"Belirli dalga boyunda, bir türün ışığı ne kadar güçlü soğurduğunu gösterir.","kategori":"Kimya ve fizikokimya","adim":["Homojen ortamda ve seçilen dalga boyunda küçük bir yoldaki bağıl ışık kaybını dI/I = −κc dx olarak yazın.","İntegral alınca I/I₀ = exp(−κcℓ) çıkar.","Ölçümde onluk logaritma kullanıldığında ε = κ/ln 10 olur."],"temel":"A = log₁₀(I₀/I) = εℓc. ℓ cm ve c mol/L ise ε birimi L/(mol cm).","kullanim":"Spektrofotometrede c = A/(εℓ) ile bilinmeyen derişim hesaplanabilir. ε dalga boyu ve kimyasal türe bağlıdır. Doğrusal çalışma aralığı kalibrasyonla kontrol edilir.","mm":1,"bio":"Orta","biyoBag":"Fotokatalitik veya kendini temizleyen yüzeylerin performansı, bir boyanın (örneğin metilen mavisi) zamanla derişiminin düşüşü spektrofotometreyle izlenerek ölçülür. Yaprak pigmentlerinin derişimi de bu yöntemle belirlenir.","alanlar":"Kendini temizleyen yüzeylerin fotokatalitik testleri; pigment analizi.","kisaAlan":"Fotokatalitik yüzey testleri"},{"no":23,"ad":"Tepkime hız katsayısı, k","deger":"Birinci dereceden tepkimede v = kc ve k birimi s⁻¹.","anlam":"Derişim ile tepkime hızı arasındaki ilişkiyi belirler. Birimi tepkime derecesine bağlıdır.","kategori":"Kimya ve fizikokimya","adim":["Deneysel hız modelinde hız derişimle orantılıysa k bu orantının katsayısıdır.","Değişkenleri ayırıp dc/c = −k dt denklemini sabit sıcaklıkta integre edin.","ln c–t grafiğinin eğimi −k olur. Arrhenius modelinde k = A·exp[−Eₐ/(RT)]."],"temel":"Birinci dereceden tüketim için −dc/dt = kc ve ln(c/c₀) = −kt.","kullanim":"Birinci derecede yarı ömür ln 2/k’dır. Örneğin k = 0,20 s⁻¹ ise yaklaşık 3,47 s. Hız derecesi ve k çoğu zaman deneyden belirlenir.","mm":2,"bio":"Orta","biyoBag":"Polimer kürlenmesi, malzeme yaşlanması ve korozyon hızları Arrhenius modeliyle ifade edilir. Damarlı veya mikrokapsüllü kendini onaran malzemelerde (White vd., 2001) onarım kimyasının hızı da hız katsayısıyla tanımlanır.","alanlar":"Mikrokapsüllü veya damarlı kendini onaran polimerler; biyoesinli kaplamaların hızlandırılmış yaşlandırma testi.","kisaAlan":"Kendini onaran malzemeler"},{"no":24,"ad":"Stokiyometrik katsayı","deger":"2H₂ + O₂ → 2H₂O için 2:1:2","anlam":"İki mol hidrojenin bir mol oksijenle tepkimesinden iki mol su oluştuğunu gösterir.","kategori":"Kimya ve fizikokimya","adim":["aH₂ + bO₂ → cH₂O yazın.","Hidrojen atomlarının korunumu 2a = 2c, oksijeninki 2b = c verir.","b = 1 seçildiğinde en küçük pozitif tam sayılar a = 2 ve c = 2 olur."],"temel":"2H₂ + O₂ → 2H₂O. Katsayı oranı 2:1:2.","kullanim":"Sınırlayıcı reaktan ve teorik ürün miktarı hesabında kullanılır. Tepkime ilerleme gösteriminde girenlere eksi, ürünlere artı işareti verilerek dnᵢ = νᵢ dξ yazılır.","mm":3,"bio":"Düşük","biyoBag":"Yanma hesaplarında hava–yakıt oranı stokiyometriyle bulunur. Biyolojik sistemlerde benzer bir hesap glikozun oksidasyonudur. Metabolizma ile ısı motoru karşılaştırması bir ödev konusu olabilir.","alanlar":"Metabolizma ile içten yanmalı motorun enerji dönüşümü karşılaştırması.","kisaAlan":"Yanma ve metabolizma karşılaştırması"},{"no":25,"ad":"İçsel popülasyon büyüme hızı, r","deger":"Zamanın tersi, örneğin gün⁻¹.","anlam":"Kaynak sınırlaması ihmal edildiğinde birey başına net büyüme hızı.","kategori":"Biyoloji, ekoloji ve biyokimya","adim":["Kapalı bir popülasyonda birey başına doğum ve ölüm hızlarını b ve d ile gösterin.","Toplam net değişim bN − dN olduğundan r = b − d.","Denklem integre edildiğinde ln(N/N₀) = rt bulunur. İki ölçümden r = ln(N₂/N₁)/(t₂ − t₁) tahmin edilebilir."],"temel":"dN/dt = rN. Sabit r için N = N₀eʳᵗ.","kullanim":"80 birey 10 günde 100’e çıkarsa, üstel büyüme varsayımıyla r ≈ 0,0223 gün⁻¹. Tahmin kullanılan zaman aralığına ve modele bağlıdır.","mm":1,"bio":"Orta","biyoBag":"Biyofilm ve bakteri kolonilerinin büyümesi üstel modelle ölçülür. Köpekbalığı derisi esinli mikro desenli yüzeylerin bakteri tutunmasını azaltıp azaltmadığı, yüzeydeki büyüme hızı ölçülerek değerlendirilir.","alanlar":"Antibakteriyel biyoesinli yüzeylerde biyofilm büyüme hızının ölçümü.","kisaAlan":"Biyofilm büyümesi testleri"},{"no":26,"ad":"Taşıma kapasitesi, K","deger":"Örneğin birey sayısı. N = K iken lojistik büyüme sıfırdır.","anlam":"Verili çevre koşullarında modelin öngördüğü denge popülasyon büyüklüğü.","kategori":"Biyoloji, ekoloji ve biyokimya","adim":["Küçük N’de birey başına büyüme hızı r’ye yakın olsun.","Yoğunluk arttıkça birey başına hızın doğrusal biçimde azaldığını varsayın.","Hızı N = K’da sıfıra getiren ifade r(1 − N/K) olur. N ile çarpılınca lojistik denklem çıkar."],"temel":"dN/dt = rN(1 − N/K).","kullanim":"K uygun veri varsa lojistik eğriden tahmin edilir. r > 0 ve K sabitken toplam artış hızı N = K/2’de en yüksektir, çünkü rN − rN²/K aşağı açılan paraboldür.","mm":1,"bio":"Orta","biyoBag":"Kaynak sınırlı büyüme modelleri, biyofilm kaplanma oranının veya bir teknolojinin yayılmasının doymaya ulaşmasını açıklamak için kullanılır.","alanlar":"Yüzeyde biyofilm kaplama oranının lojistik modelle analizi.","kisaAlan":"Doyumlu büyüme modelleri"},{"no":27,"ad":"Seçilim katsayısı, s","deger":"Bağıl uyum başarısı w = 0,95 ise s = 1 − w = 0,05.","anlam":"Bir genotipin referansa göre göreli uyum başarısı kaybını ifade eder.","kategori":"Biyoloji, ekoloji ve biyokimya","adim":["Genotipin ve referansın ortalama üreme başarısını aynı koşullarda ölçün.","İlkini referans değere bölerek bağıl uyum başarısı w’yi bulun.","Referansa göre göreli kayıp 1 − w olarak hesaplanır."],"temel":"s = 1 − w, w = W/Wref.","kullanim":"W = 95 ve Wref = 100 ise s = 0,05. Bu modelde %5 bağıl uyum başarısı kaybı anlamına gelir. Popülasyon genetiğinde frekans değişiminde kullanılır.","mm":1,"bio":"Yüksek","biyoBag":"Genetik algoritmalar ve diğer evrimsel optimizasyon yöntemleri doğal seçilimi taklit eder. Seçilim baskısı, daha iyi çözümlerin bir sonraki nesle aktarılma olasılığını belirler. Bu yöntemler kanat profili, kafes yapı ve mekanizma optimizasyonunda kullanılır.","alanlar":"Genetik algoritma ile kafes, kiriş veya kanat profili optimizasyonu; seçilim baskısının yakınsamaya etkisi.","kisaAlan":"Evrimsel optimizasyon"},{"no":28,"ad":"Michaelis sabiti, Kₘ","deger":"Derişim birimi, örneğin mmol/L.","anlam":"Michaelis–Menten modelinde başlangıç hızının maksimum hızın yarısına eşit olduğu substrat derişimi.","kategori":"Biyoloji, ekoloji ve biyokimya","adim":["Basit enzim modelinde E + S ⇌ ES → E + P yazın.","İlk hız koşullarında ES için yarı kararlı hâl kabul edin, k₁[E][S] ≈ (k₋₁ + kcat)[ES].","Etop = [E] + [ES] ve v₀ = kcat[ES] yazılıp çözülünce hız bağıntısı elde edilir. [S] = Kₘ için v₀ = Vmax/2."],"temel":"v₀ = Vmax[S]/(Kₘ + [S]) ve Kₘ = (k₋₁ + kcat)/k₁.","kullanim":"Başlangıç hızı–derişim ölçümlerine model uydurularak Kₘ ve Vmax bulunur. Bu tanımda Kₘ’nin birimi derişimdir.","mm":1,"bio":"Orta","biyoBag":"Enzim tabanlı biyosensörlerin (örneğin glikoz sensörü) kalibrasyon eğrisi Michaelis–Menten biçimindedir. Doyumlu kinetik modeller yüzey adsorpsiyonunu tarif eden Langmuir modeline matematiksel olarak benzer.","alanlar":"Enzim tabanlı sensör kalibrasyonu; doyumlu tepki gösteren biyoesinli sensörler.","kisaAlan":"Biyosensör kalibrasyonu"},{"no":29,"ad":"Solunum katsayısı, RQ","deger":"Üretilen CO₂ / tüketilen O₂, mol/mol. Glikoz için 6/6 = 1.","anlam":"Metabolizmada karbon dioksit üretimini oksijen tüketimine oranlar.","kategori":"Biyoloji, ekoloji ve biyokimya","adim":["Substratın tam oksidasyon denklemini dengeleyin.","Ürünlerdeki CO₂ ve girenlerdeki O₂ katsayılarını alın.","Glikoz için C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O olduğundan RQ = 6/6 = 1."],"temel":"RQ = üretilen CO₂ molü / tüketilen O₂ molü.","kullanim":"Enerji metabolizmasında kullanılan yakıtların değerlendirilmesine yardım eder. RQ hücresel oranı ifade eder. Ağızdan ölçülen gaz değişim oranı özellikle kararlı olmayan koşullarda farklı olabilir.","mm":1,"bio":"Orta","biyoBag":"Dolaylı kalorimetride tüketilen oksijenden harcanan enerjiye geçerken RQ kullanılır. Bu enerji değeri, hayvanların hareket maliyetini (madde 52) robotlarla karşılaştırmak için gereklidir.","alanlar":"Hayvan ve robotların hareket enerjisinin karşılaştırılması.","kisaAlan":"Metabolik enerji ölçümü"},{"no":30,"ad":"Poisson oranı, ν","deger":"−enine birim şekil değiştirme / eksenel birim şekil değiştirme","anlam":"Tek eksenli yük altında enine deformasyonu tarif eder.","kategori":"Mühendislik ve istatistik","adim":["Numuneye küçük, tek eksenli bir yük uygulayın.","Eksenel ve enine boy değişimlerini kendi ilk boylarına bölün.","Enine birim şekil değiştirmeyi eksenel olana bölüp işaretini ters çevirin. İzotropik doğrusal elastik analizde ayrıca ν = E/(2G) − 1 bağıntısı kullanılabilir. Buradaki G kayma modülüdür."],"temel":"ν = −εenine/εeksenel.","kullanim":"Eksenel uzama %1, enine genişleme %0,3 ise ν = −0,30. Ökzetik kafeslerde etkin Poisson oranı geometriye ve yükleme yönüne göre değerlendirilir.","mm":3,"bio":"Yüksek","biyoBag":"Negatif Poisson oranlı (ökzetik) yapılar çekildiğinde enine genişler. İlk ökzetik köpükler Lakes (1987) tarafından üretilmiştir. Bazı biyolojik dokularda da ökzetik davranış rapor edilmiştir; öğrenci bunu kaynaklardan doğrulamalıdır. Ökzetik kafesler darbe emici, stent ve koruyucu ekipman tasarımında kullanılır.","alanlar":"Yeniden giren (re-entrant) hücreli ökzetik kafesler; ökzetik stent ve darbe emiciler.","kisaAlan":"Ökzetik metamalzemeler"},{"no":31,"ad":"Doğrusal ısıl genleşme katsayısı, αₗ","deger":"(1/L)(dL/dT), birimi K⁻¹","anlam":"Birim sıcaklık değişiminde uzunluğun göreli değişimini verir.","kategori":"Mühendislik ve istatistik","adim":["Serbest bir numunenin boyunu farklı sıcaklıklarda ölçün.","L–T eğrisinin eğimini o sıcaklıktaki boya bölün.","Küçük aralıkta eğimi sabit kabul edin ve dL yerine ΔL kullanın."],"temel":"αL = (1/L)(dL/dT). Küçük sıcaklık aralığında ΔL ≈ αL L₀ΔT.","kullanim":"Örnek katsayı 23 × 10⁻⁶ K⁻¹ ise 1 m uzunluk ve 50 K sıcaklık artışı için uzama yaklaşık 1,15 mm’dir. Malzeme, yön ve sıcaklık aralığı belirtilmelidir.","mm":3,"bio":"Yüksek","biyoBag":"Çam kozalağı pulları, nemle farklı oranda genleşen iki katmandan oluşur ve kuruyunca açılır (Dawson vd., 1997). Bu çalışma ilkesi bimetal şeritle aynıdır; ısıl genleşme yerine nem genleşmesi vardır. Bu ilkeyle enerji harcamadan açılıp kapanan bina kabukları ve eyleyiciler tasarlanır.","alanlar":"Çam kozalağı esinli iki katmanlı ısıl/nem eyleyiciler; kendiliğinden uyum sağlayan cephe panelleri.","kisaAlan":"İki katmanlı (bimetal benzeri) eyleyiciler"},{"no":32,"ad":"Sürükleme katsayısı, Cᴅ","deger":"Sürükleme kuvveti / (dinamik basınç × referans alan)","anlam":"Akışın cisme uyguladığı sürükleme kuvvetini boyutsuz biçimde ifade eder.","kategori":"Mühendislik ve istatistik","adim":["Dinamik basınç ölçeğini q = ½ρU² olarak alın.","q ile referans alanının çarpımı kuvvet birimine sahiptir.","Deney veya CFD ile bulunan sürükleme kuvvetini qAref’e bölerek boyutsuz CD elde edin."],"temel":"CD = FD/(½ρU²Aref).","kullanim":"Aynı akış koşulları ve referans alan tanımıyla geometriler karşılaştırılabilir. Bir araç için kullanılan referans alan çoğunlukla ön izdüşüm alanıdır.","mm":3,"bio":"Yüksek","biyoBag":"Köpekbalığı derisindeki akış yönündeki mikro sırtlar (riblet) uygun boyutlarda türbülanslı sürtünme sürüklemesini azaltabilir (Bechert vd., 1997). Kutu balığı esinli araç gövdeleri ve karahindiba tohumu gibi doğal yapılar CD karşılaştırmasıyla incelenir.","alanlar":"Riblet kaplı yüzeylerde sürükleme ölçümü; balık veya kuş esinli gövde biçimleri; tohum esinli pasif uçan sensörler.","kisaAlan":"Sürükleme azaltma (riblet, gövde biçimi)"},{"no":33,"ad":"Reynolds sayısı, Re","deger":"ρUL/μ (birimsiz)","anlam":"Akışta atalet etkilerinin viskoz etkilere göre büyüklüğünü gösterir.","kategori":"Mühendislik ve istatistik","adim":["Momentum denklemindeki atalet terimini ρU²/L ile ölçekleyin.","Viskoz terimi μU/L² ile ölçekleyin.","Atalet ölçeğini viskoz ölçeğe bölün. νkin = μ/ρ kinematik viskozitedir."],"temel":"Re = ρUL/μ = UL/νkin.","kullanim":"Boru akışında L olarak iç çap, U olarak ortalama hız kullanılır. Re model ve prototip arasında akış benzerliğini değerlendirmeye yardım eder.","mm":3,"bio":"Yüksek","biyoBag":"Bakteriler çok düşük Re'de, böcekler yaklaşık 10–10⁴, kuşlar ve balıklar daha yüksek Re'de hareket eder. Bir doğal çözümün mühendislik ölçeğine aktarılabilmesi için Re aralıklarının uyuşması gerekir. Bu nedenle Re, biyomimetik akış çalışmalarında ilk kontrol edilen büyüklüktür.","alanlar":"Böcek kanadı ve balık yüzgeci ölçek modelleri; mikroorganizma esinli mikro pompalar.","kisaAlan":"Ölçek benzerliği ve akış rejimi"},{"no":34,"ad":"Pearson korelasyon katsayısı, r","deger":"−1 ile +1 arasında","anlam":"İki değişken arasındaki doğrusal ilişkinin yönünü ve gücünü ölçer.","kategori":"Mühendislik ve istatistik","adim":["Her gözlemden kendi değişkeninin ortalamasını çıkarın.","Merkezlenmiş iki dizinin çapraz çarpımlarını toplayın.","Sonucu merkezlenmiş iki dizinin vektör uzunluklarının (normlarının) çarpımına, yani √(Sxx Syy)’ye bölün. Cauchy–Schwarz eşitsizliği sonucu −1 ile +1 arasına sınırlar."],"temel":"r = Sxy/√(Sxx Syy). Sxy = Σ(xᵢ−x̄)(yᵢ−ȳ), Sxx ve Syy merkezlenmiş kare toplamlarıdır.","kullanim":"x = (1,2,3) ve y = (2,4,6) için r = 1. Doğrusal ilişkiyi ölçer. Değişkenlerden biri sabitse payda sıfırdır ve r tanımsızdır.","mm":2,"bio":"Orta","biyoBag":"Bir doğal yapının biçimsel özelliği ile performansı arasındaki ilişki (örneğin yaprak boyutu ile ısı kaybı) korelasyonla incelenir. Korelasyon nedensellik göstermez; deneyle desteklenmelidir.","alanlar":"Morfoloji–performans ilişkisi analizi.","kisaAlan":"Morfoloji–performans ilişkisi"},{"no":35,"ad":"Varyasyon katsayısı, CV","deger":"Standart sapma / ortalama. Örnek 2/10 = %20.","anlam":"Ortalaması pozitif olan oran ölçekli verilerde göreli saçılımı gösterir.","kategori":"Mühendislik ve istatistik","adim":["Ölçümlerin ortalamasını ve örneklem standart sapmasını bulun.","Mutlak saçılımı ortalamaya bölerek göreli saçılım elde edin.","Ölçüm birimi hem paya hem paydaya aynı çarpanla yansıdığı için sadeleşir."],"temel":"CV = s/x̄. Yüzde gösterimi 100·s/x̄.","kullanim":"x̄ = 10 mm ve s = 2 mm ise CV = %20. Anlamlı sıfırı olan oran ölçekli verilerde ve pozitif, sıfırdan yeterince uzak ortalamalarda yorumlanır.","mm":2,"bio":"Orta","biyoBag":"Biyolojik numuneler (kemik, ahşap, yaprak) yapay malzemelere göre çok daha değişkendir. CV, biyolojik ve biyoesinli numunelerin ölçümlerinin tekrarlanabilirliğini karşılaştırmaya yarar.","alanlar":"Doğal ve biyoesinli numunelerin ölçüm saçılımının karşılaştırılması.","kisaAlan":"Biyolojik değişkenlik analizi"},{"no":36,"ad":"Doğrusal regresyon eğim katsayısı, b₁","deger":"ŷ = b₀ + b₁x. Birimi y’nin birimi / x’in birimi.","anlam":"x bir birim arttığında modelin tahmin ettiği y değişimini verir.","kategori":"Mühendislik ve istatistik","adim":["Hata kareleri toplamı S = Σ(yᵢ − b₀ − b₁xᵢ)² olarak yazılır.","b₀’ya göre türev sıfırlanınca doğrunun (x̄,ȳ) noktasından geçtiği bulunur.","Bu sonuç yerine konup b₁’e göre türev sıfırlanınca b₁ = Sxy/Sxx çıkar. x değerlerinin farklı olması gerekir."],"temel":"ŷ = b₀ + b₁x, b₁ = Sxy/Sxx ve b₀ = ȳ − b₁x̄.","kullanim":"Eğim, x bir birim arttığında tahmin edilen y değişimidir. Örneğin b₁ = 0,15 mm/N ise yükte 10 N artış, modelde 1,5 mm artışa karşılık gelir. Aynı veride b₁ = r·sᵧ/sₓ bağıntısı Pearson katsayısıyla bağlantıyı gösterir.","mm":2,"bio":"Yüksek","biyoBag":"Log–log eksende yapılan doğrusal regresyonun eğimi allometrik ölçekleme üssünü (madde 48) verir. Gibson–Ashby üssü (madde 50) de aynı yöntemle deney verisinden bulunur.","alanlar":"Allometrik üs ve göreli yoğunluk–modül üssünün regresyonla tahmini.","kisaAlan":"Log–log regresyonla ölçekleme üssü"},{"no":37,"ad":"Elastisite (Young) modülü, E","deger":"σ = Eε. Çelik ≈ 200 GPa, alüminyum ≈ 70 GPa.","anlam":"Doğrusal elastik bölgede gerilme ile birim şekil değiştirme arasındaki orantı katsayısı.","kategori":"Makine mühendisliğinde sık kullanılan katsayılar","adim":["Numuneye tek eksenli çekme kuvveti F uygulayın ve gerilmeyi ilk kesit alanından σ = F/A₀ olarak hesaplayın.","Boy değişimini ilk boya bölerek ε = ΔL/L₀ bulun.","σ–ε eğrisinin başlangıçtaki doğrusal kısmının eğimi E'dir, E = FL₀/(A₀ΔL). İzotropik malzemede kayma modülü G = E/[2(1 + ν)] ile Poisson oranına bağlanır."],"temel":"σ = Eε. Burada σ = F/A₀ normal gerilme, ε = ΔL/L₀ birim şekil değiştirmedir.","kullanim":"10 mm² kesitli, 1 m boyundaki çelik tel 2 kN altında yaklaşık 1 mm uzar. Malzeme seçiminde E tek başına değil yoğunlukla birlikte (özgül rijitlik E/ρ) değerlendirilir.","mm":3,"bio":"Yüksek","biyoBag":"Kortikal kemik (yaklaşık 15–20 GPa), sedef ve örümcek ipeği, düşük yoğunlukta yüksek rijitlik veya tokluk sağlar. Ashby malzeme haritalarında doğal malzemeler özgül rijitlik ve özgül mukavemetle karşılaştırılır (Wegst ve Ashby, 2004). Sedefin tuğla–harç dizilimi, kırılgan seramikten tok kompozit elde etmenin örneğidir.","alanlar":"Sedef esinli katmanlı kompozitler; kemik esinli hafif yapılar; doğal ve yapay malzemelerin Ashby haritasında karşılaştırılması.","kisaAlan":"Doğal malzemelerin rijitlik karşılaştırması"},{"no":38,"ad":"Emniyet katsayısı, n","deger":"n = σsınır/σçalışma (birimsiz, n > 1).","anlam":"Tasarımın göçme sınırından ne kadar uzakta olduğunu gösterir.","kategori":"Makine mühendisliğinde sık kullanılan katsayılar","adim":["Malzemenin göçme ölçütünü belirleyin (akma dayanımı σy veya kırılma dayanımı σk).","Beklenen en elverişsiz yükleme altında en büyük çalışma gerilmesini hesaplayın.","Sınır değeri çalışma gerilmesine bölün. n ≤ 1 ise tasarım göçme sınırına ulaşmıştır."],"temel":"n = σsınır/σçalışma. Sınır değer olarak sünek malzemede akma, gevrek malzemede kırılma dayanımı alınır.","kullanim":"σy = 250 MPa ve σçalışma = 100 MPa ise n = 2,5. Seçilecek n değeri yük belirsizliğine, malzeme saçılımına ve göçmenin sonuçlarına bağlıdır.","mm":3,"bio":"Orta","biyoBag":"Alexander (1981), hayvan iskelet elemanlarının en büyük günlük yüklere göre birkaç katlık emniyet payıyla çalıştığını tartışmıştır. Doğal yapılarda emniyet katsayısı, malzeme maliyeti ile kırılma riski arasındaki dengenin sonucudur. Biyolojik değişkenlik (madde 35) bu hesabı doğrudan etkiler.","alanlar":"Kemik ve ahşapta emniyet katsayısı tahmini; doğal ve mühendislik yapılarının emniyet payı karşılaştırması.","kisaAlan":"Doğal yapılarda emniyet payı"},{"no":39,"ad":"Sürtünme katsayısı, μ","deger":"Fₛ ≤ μₛN. Eğik düzlemde μₛ = tan θc.","anlam":"Temas eden yüzeyler arasında teğetsel kuvvetin normal kuvvete oranı.","kategori":"Makine mühendisliğinde sık kullanılan katsayılar","adim":["Cismi eğimi yavaşça artırılan bir düzleme koyun ve kaymaya başladığı θc açısını kaydedin.","Kaymanın eşiğinde düzleme paralel kuvvet dengesi mg sin θc = Fₛ, dik denge N = mg cos θc verir.","Oranı alarak μₛ = tan θc bulun. Kinetik katsayı, sabit hızla çekme kuvvetinin ölçülmesiyle belirlenir."],"temel":"Fₛ ≤ μₛN (statik), Fk = μkN (kinetik).","kullanim":"θc = 30° ise μₛ ≈ 0,58. μ bir malzeme sabiti değildir; yüzey pürüzlülüğüne, yağlamaya, neme ve sıcaklığa bağlıdır.","mm":3,"bio":"Yüksek","biyoBag":"Kertenkele ayak tabanındaki kıl benzeri yapılar van der Waals kuvvetleriyle tutunur (Autumn vd., 2000). Ağaç kurbağaları ıslak ortamda tutunur, yılan pulları ise yöne bağlı (anizotropik) sürtünme gösterir. Bu örnekler kuru yapışkanlar, tırmanan robotlar ve yönlü sürtünmeli yüzeylerde kullanılır.","alanlar":"Kertenkele esinli kuru yapışkan tutucular; yılan derisi esinli anizotropik sürtünmeli yüzeyler; tırmanan robotlar.","kisaAlan":"Yapışma ve yönlü sürtünme"},{"no":40,"ad":"Isı taşınım katsayısı, h","deger":"q = h(Tₛ − T∞), birimi W/(m² K).","anlam":"Yüzey ile akışkan arasındaki ısı geçişinin şiddeti. Akışa ve geometriye bağlıdır.","kategori":"Makine mühendisliğinde sık kullanılan katsayılar","adim":["Alanı A olan bir plakayı elektrikle P gücüyle ısıtın ve kararlı hâli bekleyin.","Yüzey sıcaklığı Tₛ'yi ve akışkanın uzaktaki sıcaklığı T∞'u ölçün.","Işınım ve iletim kayıplarını çıkararak h = Ptaşınım/[A(Tₛ − T∞)] hesaplayın."],"temel":"q = h(Tₛ − T∞) (Newton soğuma bağıntısı).","kullanim":"Havada doğal taşınım için h tipik olarak birkaç ile 25 W/(m² K), zorlanmış taşınım için birkaç yüz W/(m² K) mertebesindedir. Değer bir malzeme özelliği değildir; akış hızı, geometri ve akışkana bağlıdır.","mm":3,"bio":"Yüksek","biyoBag":"Filin kulakları, kuş bacaklarındaki karşı akışlı damar düzeni ve yaprakların biçimi taşınımla ısı alışverişini düzenler. Termit tümseklerinin havalandırması uzun süre binalara örnek gösterilmiştir. Sonraki saha ölçümleri tümseğin havalandırmasının günlük sıcaklık salınımlarıyla sürdüğünü göstermiştir (King vd., 2015). Bu örnek, biyolojik mekanizmanın ölçümle doğrulanması gerektiğini gösterir.","alanlar":"Karşı akışlı biyoesinli ısı değiştiriciler; yaprak biçimi esinli soğutucu kanatçıklar; termit tümseği esinli havalandırma (eleştirel değerlendirmeyle).","kisaAlan":"Taşınımla ısı geçişi ve havalandırma"},{"no":41,"ad":"Isıl iletkenlik, k","deger":"q = −k dT/dx, birimi W/(m K).","anlam":"Malzemenin içinden iletimle ısı geçirme yeteneği.","kategori":"Makine mühendisliğinde sık kullanılan katsayılar","adim":["Kalınlığı L olan bir levhanın iki yüzünü T₁ ve T₂ sıcaklıklarında tutun ve kararlı hâli bekleyin.","Levhadan geçen ısı akısını q = Q/A olarak ölçün.","Kararlı hâlde sıcaklık profili doğrusal olduğundan k = qL/(T₁ − T₂) bulunur."],"temel":"q = −k dT/dx (Fourier yasası).","kullanim":"Bakır için k ≈ 400, karbon çeliği için yaklaşık 50, durgun hava için yaklaşık 0,026 W/(m K). Yalıtım malzemeleri havayı küçük boşluklarda hapsederek düşük k elde eder.","mm":2,"bio":"Yüksek","biyoBag":"Kutup hayvanlarının kürkü ve kuş tüyleri havayı hareketsiz hapsederek düşük etkin ısıl iletkenlik sağlar. İçi boş liflerden üretilen biyoesinli tekstiller ve aerojeller bu ilkeyi kullanır. Doğal yapının etkin k değeri, katı ve hava fazlarının oranına ve gözenek boyutuna bağlıdır.","alanlar":"Kürk ve tüy esinli yalıtım malzemeleri; gözenekli biyoesinli yapılarda etkin ısıl iletkenlik ölçümü.","kisaAlan":"Biyoesinli ısıl yalıtım"},{"no":42,"ad":"Nusselt sayısı, Nu","deger":"Nu = hL/kf (birimsiz).","anlam":"Taşınımla ısı geçişinin aynı tabakadaki saf iletime oranı.","kategori":"Makine mühendisliğinde sık kullanılan katsayılar","adim":["Duvara bitişik akışkan tabakasında akışkan hareketsizdir, ısı yalnızca iletimle geçer: q = −kf ∂T/∂y|₀.","Bu ifadeyi taşınım tanımı q = h(Tₛ − T∞) ile eşitleyin.","y* = y/L ve T* = (T − Tₛ)/(T∞ − Tₛ) boyutsuz değişkenleriyle Nu = hL/kf = ∂T*/∂y*|₀ elde edilir."],"temel":"Nu = hL/kf. Burada kf akışkanın ısıl iletkenliği, L karakteristik uzunluktur.","kullanim":"Deney ve hesapların çoğu Nu = C·Reᵐ·Prⁿ biçimindeki bağıntılarla özetlenir. Nu bulunduktan sonra h = Nu·kf/L hesaplanır.","mm":3,"bio":"Yüksek","biyoBag":"Damar ve yaprak damarı esinli mikrokanal soğutucular, fraktal kanat düzenleri ve yaprak kenarı biçimleri Nu ve basınç düşümüyle birlikte değerlendirilir. Biyoesinli bir geometrinin üstünlüğü, aynı pompalama gücünde daha yüksek Nu verip vermediğine bakılarak gösterilir.","alanlar":"Dallanan mikrokanal soğutucularda Nu–basınç düşümü karşılaştırması; yaprak esinli kanatçık geometrileri.","kisaAlan":"Biyoesinli soğutucu performansı"},{"no":43,"ad":"Kaldırma katsayısı, CL","deger":"CL = L/(½ρU²S). İnce profilde küçük açılarda CL ≈ 2πα.","anlam":"Akışa dik kuvveti boyutsuz biçimde ifade eder.","kategori":"Makine mühendisliğinde sık kullanılan katsayılar","adim":["Dinamik basıncı q = ½ρU² olarak alın.","q ile referans alan S'nin çarpımı kuvvet birimindedir.","Rüzgâr tünelinde veya CFD ile bulunan kaldırma kuvvetini qS'ye bölün. İnce kanat teorisi küçük hücum açılarında CL ≈ 2πα verir. Burada α radyan cinsinden hücum açısıdır, madde 13'teki ince yapı sabiti değildir."],"temel":"CL = L/(½ρU²S). Burada S kanat planform alanıdır.","kullanim":"α = 5° ≈ 0,087 rad için ince kanat teorisi CL ≈ 0,55 verir. Gerçek kanatlarda açıklık oranı, profil ve Re bu değeri değiştirir. Belirli bir açının üstünde akış ayrılır ve CL düşer (perdövites).","mm":3,"bio":"Yüksek","biyoBag":"Kambur balina yüzgecinin ön kenarındaki tümsekler (tüberküller), deneyde perdövitesi geciktirip yüksek açılarda kaldırmayı artırmıştır (Miklosovic vd., 2004). Böcekler, kanat döndürme gibi kararsız mekanizmalarla sabit kanat teorisinin öngördüğünden fazla kaldırma üretir (Dickinson vd., 1999). Baykuş kanadının tırtıklı ön kenarı gürültüyü azaltan tasarımlara esin kaynağıdır.","alanlar":"Tüberküllü kanat ve türbin palası; çırpan kanatlı mikro hava araçları; baykuş esinli düşük gürültülü fan kanatları.","kisaAlan":"Kanat ve pala tasarımı"},{"no":44,"ad":"Strouhal sayısı, St","deger":"St = fA/U (birimsiz).","anlam":"Salınımlı akışlarda ve çırpan hareketlerde frekansı hız ve uzunlukla ilişkilendirir.","kategori":"Makine mühendisliğinde sık kullanılan katsayılar","adim":["Periyodik hareketin frekansını f, genliğini A ve ilerleme hızını U ölçün.","Bir periyot boyunca cisim U/f kadar yol alır.","Genliği bu yola bölerek St = A/(U/f) = fA/U elde edin."],"temel":"St = fA/U. f salınım frekansı, A tepe-tepe genlik (veya iz genişliği), U ilerleme hızıdır.","kullanim":"Silindir arkasındaki girdap kopmasında, çapla tanımlanan St geniş bir Re aralığında yaklaşık 0,2'dir. Bu değer kablo ve bacalarda girdap kaynaklı titreşim hesaplarında kullanılır.","mm":2,"bio":"Yüksek","biyoBag":"Seyir hâlindeki uçan ve yüzen hayvanların çoğu St ≈ 0,2–0,4 aralığında çalışır ve bu aralık yüksek itki verimine karşılık gelir (Taylor vd., 2003). Robot balık ve çırpan kanatlı araç tasarımında frekans ve genlik bu aralığa göre seçilir.","alanlar":"Robot balık kuyruğu ve çırpan kanatlarda St'ye göre frekans–genlik seçimi; girdap kopması esinli enerji hasadı.","kisaAlan":"Çırpan itki tasarımı"},{"no":45,"ad":"Sönüm oranı, ζ","deger":"ζ = c/(2√(km)) (birimsiz).","anlam":"Titreşimin ne kadar hızlı söndüğünü gösterir. ζ = 1 kritik sönümdür.","kategori":"Makine mühendisliğinde sık kullanılan katsayılar","adim":["x = eˢᵗ çözümünü deneyin. Karakteristik denklem ms² + cs + k = 0 olur.","Diskriminantı sıfır yapan sönüm katsayısı kritik sönümdür: ckr = 2√(km).","Gerçek sönümü kritik sönüme bölün. ζ < 1 iken kökler karmaşıktır ve sistem salınarak söner (madde 2 ve 4)."],"temel":"m ẍ + c ẋ + k x = 0 ve ζ = c/ckr = c/(2√(km)).","kullanim":"Serbest titreşim kaydında ardışık tepelerden logaritmik azalma δ = ln(xₙ/xₙ₊₁) bulunur. Küçük sönümde ζ ≈ δ/(2π). Taşıt süspansiyonları genellikle kritik sönümün altında tasarlanır.","mm":3,"bio":"Yüksek","biyoBag":"Ağaçkakan kafa yapısı uzun süre darbe sönümleyici tasarımlara örnek gösterilmiştir (Yoon ve Park, 2011). Yüksek hızlı video analizine dayanan bir çalışma ise kafanın darbeyi sönümlemekten çok sert bir çekiç gibi davrandığını ileri sürmüştür (Van Wassenbergh vd., 2022). Bu tartışma, biyolojik işlevin ölçümle doğrulanmadan aktarılmaması gerektiğini gösterir. Örümcek ağı ve bitki gövdeleri de titreşim sönümü açısından incelenir.","alanlar":"Biyoesinli darbe emiciler (eleştirel literatür taramasıyla); örümcek ağı esinli titreşim sönümleyici kafesler.","kisaAlan":"Darbe ve titreşim sönümü"},{"no":46,"ad":"Gerilme yığılma katsayısı, Kt","deger":"Kt = σmaks/σnom. Geniş levhada dairesel delik için 3.","anlam":"Çentik, delik veya kesit değişiminin yerel gerilmeyi kaç kat artırdığını verir.","kategori":"Makine mühendisliğinde sık kullanılan katsayılar","adim":["Nominal gerilmeyi net kesitten σnom = F/Anet olarak hesaplayın.","En büyük yerel gerilmeyi analitik çözümle, sonlu elemanlarla, gerinim ölçerle veya fotoelastisiteyle belirleyin.","İki değeri oranlayın. Çekme altındaki geniş levhada dairesel delik için analitik çözüm Kt = 3 verir."],"temel":"Kt = σmaks/σnom. Eliptik delik için Kt = 1 + 2a/b (a yüke dik yarı eksen).","kullanim":"Keskin köşeler ve küçük çentik yarıçapları Kt'yi büyütür. Yorulma hesabında etkin değer çentik hassasiyetiyle düzeltilir.","mm":3,"bio":"Yüksek","biyoBag":"Ağaç dalı bağlantıları ve kemikler, yüzeyde gerilmenin olabildiğince eşit dağılacağı biçimde büyür. Mattheck (1998) bu gözlemden yola çıkarak çentik biçimini iyileştiren yöntemler (CAO, SKO ve çekme üçgenleri) önermiştir. Bu yöntemlerle makine parçalarının köşe geçişlerinde Kt ve yorulma ömrü iyileştirilir.","alanlar":"Ağaç dalı esinli çentik ve köşe geçişi optimizasyonu; sonlu elemanlarla Kt karşılaştırması.","kisaAlan":"Ağaç esinli şekil optimizasyonu"},{"no":47,"ad":"Temas açısı, θ","deger":"cos θ = (γsv − γsl)/γlv (Young). θ > 150° süperhidrofobik.","anlam":"Sıvı damlasının katı yüzeyi ıslatma derecesi.","kategori":"Biyomimetik çalışmalar için katsayılar","adim":["Katı, sıvı ve buhar fazlarının buluştuğu temas çizgisinde yüzey gerilimlerinin yüzeye paralel dengesini yazın.","Denklemi cos θ için çözün.","Pürüzlü yüzeyde Wenzel modeli cos θ* = r cos θ verir (r ≥ 1, gerçek alanın izdüşüm alanına oranı). Damla altında hava hapsedilirse Cassie–Baxter modeli cos θ* = fₛ(cos θ + 1) − 1 olur (fₛ katı ile temas eden alan oranı)."],"temel":"γsv = γsl + γlv cos θ (Young denklemi).","kullanim":"Düz yüzeyde θ = 110° ve fₛ = 0,1 ise Cassie–Baxter modeli yaklaşık 160° verir. Süperhidrofobiklik için düşük temas açısı histerezisi de gerekir.","mm":2,"bio":"Yüksek","biyoBag":"Lotus yaprağının mikro ve nano pürüzlü mumsu yüzeyi süperhidrofobiktir ve kirleri damlalarla temizler (Barthlott ve Neinhuis, 1997). Namib çölü böceği sırtındaki ıslanabilir ve ıslanmaz bölgelerle sisten su toplar (Parker ve Lawrence, 2001). Sürahi bitkisi esinli kaygan yüzeyler de bu alana girer (Wong vd., 2011).","alanlar":"Lotus esinli kendini temizleyen ve buz tutmayan yüzeyler; sis hasadı yüzeyleri; damlacıklı yoğuşmayla ısı transferinin artırılması.","kisaAlan":"Islanabilirlik ve yüzey mühendisliği"},{"no":48,"ad":"Allometrik ölçekleme üssü, b","deger":"Y = aMᵇ. Bazal metabolizma için b ≈ 3/4 (Kleiber).","anlam":"Bir biyolojik özelliğin vücut kütlesiyle nasıl ölçeklendiğini verir.","kategori":"Biyomimetik çalışmalar için katsayılar","adim":["Geometrik benzerlikte uzunluk L ∝ M^(1/3), alan A ∝ M^(2/3) olur.","Bir özellik yüzey alanıyla orantılıysa b = 2/3, hacimle orantılıysa b = 1 beklenir.","Gerçek veride b, log Y–log M grafiğinin regresyon eğimidir (madde 36)."],"temel":"Y = aMᵇ ve log Y = log a + b log M.","kullanim":"Kleiber (1932) bazal metabolizma için b ≈ 3/4 bulmuştur. Üssün değeri ve açıklaması hâlâ tartışılmaktadır; West vd. (1997) bunu dallanan dağıtım ağlarıyla açıklamaya çalışmıştır.","mm":1,"bio":"Yüksek","biyoBag":"Doğal bir çözüm farklı boyuttaki bir makineye aktarılırken hangi özelliğin nasıl ölçekleneceği allometriyle öngörülür. McMahon (1973), büyük hayvanların kemiklerinin burkulmaya karşı orantısız kalınlaştığını elastik benzerlikle açıklamıştır. Aynı yöntem robot ve taşıtların kütle–güç ilişkisine uygulanabilir.","alanlar":"Hayvan ve robot verilerinde kütle–güç, kütle–hız ölçeklemesi; biyoesinli tasarımda ölçek büyütmenin sınırları.","kisaAlan":"Ölçekleme ve boyut analizi"},{"no":49,"ad":"Murray yasası","deger":"r₀³ = Σrᵢ³. Simetrik ikiye ayrılmada rᵢ = r₀/2^(1/3) ≈ 0,794r₀.","anlam":"En az iş ilkesine göre dallanan kanallarda ana ve yan kanal yarıçaplarının ilişkisi.","kategori":"Biyomimetik çalışmalar için katsayılar","adim":["Laminer boru akışında pompalama gücü Hagen–Poiseuille bağıntısından P = 8μLQ²/(πr⁴) olur.","Kanaldaki akışkanın hacmini korumanın maliyetini hacimle orantılı alın: bπr²L.","Toplam maliyetin r'ye göre türevini sıfırlayın. Q = (π/4)√(b/μ)·r³ bulunur, yani Q ∝ r³. Dallanma noktasında Q₀ = ΣQᵢ olduğundan r₀³ = Σrᵢ³ çıkar."],"temel":"Q ∝ r³ ve dallanmada r₀³ = r₁³ + r₂³ + …","kullanim":"Ana kanal 1 mm ise eşit iki kola ayrılmada her kol yaklaşık 0,794 mm olmalıdır. Yasa laminer ve Newton tipi akış varsayımına dayanır.","mm":2,"bio":"Yüksek","biyoBag":"Murray (1926) bu ilkeyi kan damarları için türetmiştir. Bitki iletim dokuları ve yaprak damarlarında da benzer ilişkiler incelenmiştir. Mikroakışkan dağıtıcılar, soğutma kanalları ve kendini onaran malzemelerin damar ağları bu yasaya göre boyutlandırılabilir.","alanlar":"Murray yasasına göre boyutlandırılmış soğutma ve mikroakışkan kanal ağları; damarlı kendini onaran malzemeler.","kisaAlan":"Dallanan akış ağları"},{"no":50,"ad":"Göreli yoğunluk ve Gibson–Ashby üssü","deger":"E*/Eₛ ≈ C(ρ*/ρₛ)ⁿ. Eğilme baskın açık hücreler için n ≈ 2.","anlam":"Hücresel bir yapının rijitliğinin, doluluk oranıyla nasıl değiştiğini verir.","kategori":"Biyomimetik çalışmalar için katsayılar","adim":["Hücre boyu l, hücre duvarı (kiriş) kalınlığı t olsun. Açık hücrede ρ*/ρₛ ∝ (t/l)².","Hücreye etkiyen kuvvet F ∝ σl², kirişin eğilme sehimi δ ∝ Fl³/(EₛI) ve I ∝ t⁴.","E* = σ/ε ∝ (F/l²)/(δ/l) bağıntısında yerine koyunca E* ∝ Eₛ(t/l)⁴ ∝ Eₛ(ρ*/ρₛ)² çıkar."],"temel":"E*/Eₛ = C(ρ*/ρₛ)ⁿ. Eğilme baskın açık hücreli köpüklerde n ≈ 2, gerilme baskın kafeslerde n ≈ 1.","kullanim":"Göreli yoğunluk yarıya inerse eğilme baskın bir köpüğün rijitliği yaklaşık dörtte birine düşer. Gerilme baskın kafes topolojileri aynı yoğunlukta daha rijittir.","mm":3,"bio":"Yüksek","biyoBag":"Süngerimsi kemik, ahşap, mantar ve bal peteği hücresel katılardır (Gibson ve Ashby, 1997). Kemik iç yapısını yük yönüne göre düzenler. 3B baskı ile üretilen kafesler ve topoloji optimizasyonu, bu doğal yapıları örnek alan hafif parçalar üretir.","alanlar":"Kemik ve bal peteği esinli 3B baskı kafes yapılar; sandviç paneller; deneyle n üssünün bulunması.","kisaAlan":"Hafif hücresel yapılar"},{"no":51,"ad":"Froude sayısı, Fr","deger":"Fr = U²/(gL) (birimsiz).","anlam":"Atalet etkilerinin yerçekimine oranı. Bacaklı harekette yürüme–koşma geçişini ölçekler.","kategori":"Biyomimetik çalışmalar için katsayılar","adim":["Yürümeyi, bacak boyu L olan ters bir sarkaç olarak modelleyin. Kalça kemer çizerken merkezcil ivme U²/L olur.","Ayağın yerden kalkmaması için bu ivme yerçekimi ivmesini aşmamalıdır, U²/L ≤ g.","Oranı Fr = U²/(gL) olarak yazın. Bu model yürümenin üst sınırını Fr = 1 olarak verir."],"temel":"Fr = U²/(gL). Bazı kaynaklar karekökünü, U/√(gL), kullanır; tanım belirtilmelidir.","kullanim":"Gözlemde insan ve birçok memeli yürümeden koşuya yaklaşık Fr ≈ 0,5'te geçer. L = 0,9 m bacak için bu yaklaşık 2,1 m/s'ye karşılık gelir. Gemi modeli deneylerinde de Fr benzerliği kullanılır.","mm":2,"bio":"Yüksek","biyoBag":"Alexander ve Jayes (1983) dinamik benzerlik hipotezinde, aynı Fr'de hareket eden farklı boyuttaki hayvanların benzer adım biçimleri kullandığını öne sürmüştür. Bacaklı robotların yürüyüş geçişleri ve ölçek modelleri bu hipoteze göre tasarlanır.","alanlar":"Bacaklı robotlarda yürüyüş geçişi; hayvan ve robot hareket verilerinin boyutsuz karşılaştırması.","kisaAlan":"Bacaklı hareket"},{"no":52,"ad":"Ulaşım maliyeti, COT","deger":"COT = E/(mgd) = P/(mgv) (birimsiz).","anlam":"Birim ağırlığı birim mesafe taşımak için harcanan enerji. Hayvan, robot ve araçları karşılaştırır.","kategori":"Biyomimetik çalışmalar için katsayılar","adim":["Harcanan enerji E'yi alınan yol d'ye bölerek birim mesafe başına enerjiyi bulun.","Bu değeri taşınan ağırlık mg'ye bölün. Enerji/(kuvvet × uzunluk) olduğundan sonuç birimsizdir.","Sabit hızda E/d = P/v olduğundan COT = P/(mgv) yazılır."],"temel":"COT = E/(mgd) = P/(mgv).","kullanim":"70 kg'lık bir sistem 1,4 m/s hızla 200 W harcıyorsa COT ≈ 0,21. Hangi gücün (metabolik, elektriksel, mekanik) kullanıldığı belirtilmelidir.","mm":2,"bio":"Yüksek","biyoBag":"Tucker (1975), yüzen, uçan ve koşan hayvanlarla insan yapımı taşıtları ulaşım maliyetine göre karşılaştırmıştır. Bacaklı robotların verimliliği de aynı ölçütle hayvanlarla kıyaslanır. Hayvanlarda enerji, dolaylı kalorimetri ve solunum katsayısıyla (madde 29) hesaplanır.","alanlar":"Bacaklı, yüzen veya uçan robotların COT değerinin hayvan verileriyle karşılaştırılması.","kisaAlan":"Hareket enerji verimliliği"}],"konular":[{"id":"k01","baslik":"Sürükleme azaltma ve akış kontrolü","maddeler":[32,33,43],"soru":"Riblet (köpekbalığı derisi) kaplı bir plakada sürükleme katsayısını farklı Re değerlerinde ölçün veya CFD ile hesaplayın; düz plakayla karşılaştırın."},{"id":"k02","baslik":"Çırpan kanat ve yüzgeçle itki","maddeler":[4,33,43,44],"soru":"Bir robot balık kuyruğu için St = 0,2–0,4 aralığında frekans–genlik çiftleri seçin ve itki ölçüm deneyini planlayın."},{"id":"k03","baslik":"Islanabilirlik ve kendini temizleyen yüzeyler","maddeler":[35,39,47],"soru":"Lotus esinli mikro desenli bir yüzeyde Wenzel ve Cassie–Baxter modellerinin öngördüğü temas açılarını ölçümle karşılaştırın."},{"id":"k04","baslik":"Hafif ve rijit hücresel yapılar","maddeler":[7,36,37,50],"soru":"Bal peteği veya kemik esinli 3B baskı kafes numunelerde göreli yoğunluk–elastisite modülü ilişkisini log–log regresyonla inceleyin."},{"id":"k05","baslik":"Ökzetik metamalzemeler","maddeler":[30,37,38],"soru":"Yeniden giren hücre geometrisinde hücre açısını değiştirerek etkin Poisson oranını ölçün veya hesaplayın."},{"id":"k06","baslik":"Doğadan esinli ısıl yönetim","maddeler":[7,40,41,42,49],"soru":"Yaprak damarı ve Murray yasası esinli dallanan soğutma kanallarında basınç düşümü ile Nu değerini düz kanallarla karşılaştırın."},{"id":"k07","baslik":"Pasif ışınımsal soğutma ve bina kabuğu","maddeler":[18,31,40],"soru":"Gümüş karınca esinli bir kaplamanın net ışınımsal soğutma gücünü εσ(Tₛ⁴ − Tç⁴) ile hesaplayın."},{"id":"k08","baslik":"Gerilme yığılması ve şekil optimizasyonu","maddeler":[37,38,46],"soru":"Ağaç dalı esinli (çekme üçgenleri) çentik geometrisinin Kt değerini sonlu elemanlarla dairesel çentikle karşılaştırın."},{"id":"k09","baslik":"Yapışma, tutunma ve sürtünme","maddeler":[14,39,47],"soru":"Kertenkele esinli kuru yapışkan veya elektroyapışmalı bir tutucuda statik sürtünme katsayısını eğik düzlem deneyiyle ölçün."},{"id":"k10","baslik":"Darbe sönümleme ve titreşim","maddeler":[2,4,37,45],"soru":"Biyoesinli bir darbe emicinin serbest titreşim kaydından ζ hesaplayın; ağaçkakan tartışmasını kaynaklarla değerlendirin."},{"id":"k11","baslik":"Yumuşak robotik ve yapay kas","maddeler":[12,14,31,37],"soru":"Dielektrik elastomer eyleyicide Maxwell basıncını hesaplayıp beklenen şekil değiştirmeyi tahmin edin; çam kozalağı esinli iki katmanlı eyleyiciyle karşılaştırın."},{"id":"k12","baslik":"Bacaklı hareket ve enerji verimliliği","maddeler":[29,48,51,52],"soru":"Bir bacaklı robotun yürümeden koşuya geçişini Froude sayısıyla tahmin edin; COT değerini hayvan verileriyle karşılaştırın."},{"id":"k13","baslik":"Ölçekleme ve boyut analizi","maddeler":[33,36,48,51],"soru":"Literatürden hayvan kütle–metabolizma verisi derleyip allometrik üssü regresyonla bulun; aynı analizi robot verisine uygulayın."},{"id":"k14","baslik":"Evrimsel optimizasyon","maddeler":[6,25,26,27],"soru":"Genetik algoritmayla bir kafes veya kanat profilini optimize edin; seçilim baskısının yakınsamaya etkisini inceleyin."},{"id":"k15","baslik":"Biyosensör ve fotonik yüzeyler","maddeler":[8,10,22,28],"soru":"Enzim tabanlı bir sensörün kalibrasyon verisine Michaelis–Menten modeli uydurun; güve gözü esinli yansıma önleyici yüzeyi λ = c/ν ile boyutlandırın."},{"id":"k16","baslik":"Kendini onaran malzemeler","maddeler":[17,20,23],"soru":"Mikrokapsüllü kendini onaran bir epokside farklı sıcaklıklarda onarım hız katsayısını Arrhenius modeliyle değerlendirin."}]};
+const MADDELER = VERI.maddeler;
+const BYNO = Object.fromEntries(MADDELER.map(m => [m.no, m]));
+const DEFAULT_TOPICS = VERI.konular.map(k => ({...k, acik: true}));
+const DOTS = {3:"●●● Çok sık", 2:"●● Orta", 1:"● Seyrek"};
+const BIORANK = {"Yüksek":3, "Orta":2, "Düşük":1};
+const DURUM = {beklemede:"Beklemede", onaylandi:"Onaylandı", reddedildi:"Reddedildi"};
+const CATSHORT = {
+  "Matematik ve uygulamalı matematik":"Matematik",
+  "Fizik, termodinamik ve kozmoloji":"Fizik",
+  "Kimya ve fizikokimya":"Kimya",
+  "Biyoloji, ekoloji ve biyokimya":"Biyoloji",
+  "Mühendislik ve istatistik":"Mühendislik ve istatistik",
+  "Makine mühendisliğinde sık kullanılan katsayılar":"Makine müh. (ek)",
+  "Biyomimetik çalışmalar için katsayılar":"Biyomimetik (ek)"
+};
+
+/* ---------- yardımcılar ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const GREEK = {"π":"pi","σ":"sigma","ε":"epsilon","α":"alfa alpha","β":"beta","γ":"gama gamma","δ":"delta","ζ":"zeta","θ":"teta theta","λ":"lambda","μ":"mu","ν":"nu","ρ":"ro rho","τ":"tau","φ":"fi phi","ω":"omega","Λ":"lambda","ℏ":"h bar hbar","κ":"kappa"};
+function norm(s){
+  return String(s||"").toLocaleLowerCase("tr")
+    .replace(/[ıİ]/g,"i").replace(/ş/g,"s").replace(/ğ/g,"g").replace(/ü/g,"u").replace(/ö/g,"o").replace(/ç/g,"c")
+    .normalize("NFKD").replace(/[̀-ͯ]/g,"");
+}
+function greekAliases(s){ let out=""; for (const ch of s) if (GREEK[ch]) out += " " + GREEK[ch]; return out; }
+MADDELER.forEach(m => {
+  const raw = [m.no, m.ad, m.deger, m.anlam, m.kategori, m.temel, (m.adim||[]).join(" "), m.kullanim, m.biyoBag, m.alanlar, m.kisaAlan].join(" ");
+  m._words = " " + norm(raw + greekAliases(raw)).replace(/[^a-z0-9]+/g," ") + " ";
+  m._raw = raw.toLocaleLowerCase("tr");
+});
+// Latin harfli terimler kelime başından eşleşir (ör. "ısı" → ısı, ısıl, ısıtılan); semboller metin içinde aranır.
+function matchTerm(m, t, r){
+  if (/^[a-z0-9]+$/.test(t)) return m._words.includes(" " + t) || (t.length > 3 && m._words.includes(t));
+  const latin = norm(r).replace(/[^a-z0-9]+/g," ").trim();
+  return m._raw.includes(r) || (latin.length > 0 && m._words.includes(" " + latin));
+}
+function highlight(text, terms){
+  let h = esc(text);
+  if (!terms.length) return h;
+  // aksan duyarsız vurgulama: metnin normalize edilmiş hâli üzerinden eşleşme konumlarını bul
+  const t = String(text||""); const n = norm(t);
+  if (n.length !== t.length) return h; // uzunluk değiştiyse güvenli olmayan vurgulamayı atla
+  const marks = new Array(t.length).fill(false);
+  terms.forEach(q => { if (q.length < 2) return; let i = n.indexOf(q); while (i >= 0){ if (i===0 || !/[a-z0-9]/.test(n[i-1])) for (let k=i;k<i+q.length;k++) marks[k]=true; i = n.indexOf(q, i+1);} });
+  let out="", open=false;
+  for (let i=0;i<t.length;i++){ if (marks[i]&&!open){out+="<mark>";open=true;} if(!marks[i]&&open){out+="</mark>";open=false;} out+=esc(t[i]); }
+  return out + (open?"</mark>":"");
+}
+const store = (() => { try { const k="__t"; localStorage.setItem(k,"1"); localStorage.removeItem(k); return localStorage; } catch(e){ const m={}; return {getItem:k=>m[k]??null,setItem:(k,v)=>{m[k]=String(v)},removeItem:k=>{delete m[k]}}; } })();
+const isAdminEmail = e => !!e && ADMIN_EMAILS.map(x=>x.toLowerCase()).includes(String(e).toLowerCase());
+
+/* =====================================================================
+   VERİ KATMANI — Demo (tarayıcı) ve Firebase aynı arayüzü sunar
+   ===================================================================== */
+function DemoBackend(){
+  const K = "katsayi_demo_v1";
+  const load = () => { try { return JSON.parse(store.getItem(K)) || {}; } catch(e){ return {}; } };
+  const save = d => store.setItem(K, JSON.stringify(d));
+  let user = load().user || null; const listeners = [];
+  const db = () => { const d = load(); d.secimler ??= {}; d.konular ??= null; d.ayarlar ??= {secimAcik:true, duyuru:""}; d.atamalar ??= {}; return d; };
+  const now = () => new Date().toISOString();
+  return {
+    mode: "demo",
+    onUser(cb){ listeners.push(cb); cb(user); },
+    async signIn(email, ad){ email = (email||"").trim().toLowerCase(); if(!email) throw new Error("E-posta gerekli"); user = {uid:"demo-"+email, email, displayName: ad||email.split("@")[0]}; const d=db(); d.user=user; save(d); listeners.forEach(f=>f(user)); },
+    async signOut(){ user=null; const d=db(); d.user=null; save(d); listeners.forEach(f=>f(null)); },
+    async getSettings(){ return db().ayarlar; },
+    async saveSettings(s){ const d=db(); d.ayarlar={...d.ayarlar,...s}; save(d); },
+    async getTopics(){ return db().konular; },
+    async saveTopic(t){ const d=db(); d.konular ??= DEFAULT_TOPICS.map(x=>({...x})); const i=d.konular.findIndex(x=>x.id===t.id); if(i>=0) d.konular[i]=t; else d.konular.push(t); save(d); },
+    async deleteTopic(id){ const d=db(); d.konular ??= DEFAULT_TOPICS.map(x=>({...x})); d.konular=d.konular.filter(x=>x.id!==id); save(d); },
+    async seedTopics(){ const d=db(); d.konular = DEFAULT_TOPICS.map(x=>({...x})); save(d); },
+    async getMySelection(){ return user ? db().secimler[user.uid] || null : null; },
+    async saveMySelection(s){ const d=db(); const old=d.secimler[user.uid]; d.secimler[user.uid] = old ? {...old, ...s, guncelleme:now()} : {...s, uid:user.uid, email:user.email, durum:"beklemede", olusturma:now(), guncelleme:now()}; save(d); },
+    async listSelections(){ return Object.values(db().secimler); },
+    async updateSelection(uid, patch){ const d=db(); d.secimler[uid] = {...d.secimler[uid], ...patch, guncelleme:now()}; save(d); },
+    async deleteSelection(uid){ const d=db(); delete d.secimler[uid]; save(d); },
+    async getMyAssignment(){ return user ? db().atamalar[user.email.toLowerCase()] || null : null; },
+    async listAssignments(){ return Object.values(db().atamalar); },
+    async saveAssignment(a){ const d=db(); a.email=a.email.trim().toLowerCase(); d.atamalar[a.email]={...a, tarih:now()}; save(d); },
+    async deleteAssignment(email){ const d=db(); delete d.atamalar[email]; save(d); },
+    async resetDemo(){ store.removeItem(K); user=null; listeners.forEach(f=>f(null)); }
+  };
+}
+
+async function FirebaseBackend(cfg){
+  const base = `https://www.gstatic.com/firebasejs/${FIREBASE_VERSION}/`;
+  const [{initializeApp}, A, F] = await Promise.all([
+    import(base+"firebase-app.js"), import(base+"firebase-auth.js"), import(base+"firebase-firestore.js")]);
+  const app = initializeApp(cfg);
+  const auth = A.getAuth(app); const db = F.getFirestore(app);
+  const ts = () => F.serverTimestamp();
+  const toPlain = snap => { const d = snap.data(); for (const k in d) if (d[k] && typeof d[k].toDate === "function") d[k] = d[k].toDate().toISOString(); return d; };
+  return {
+    mode: "firebase",
+    onUser(cb){ A.onAuthStateChanged(auth, cb); },
+    async signIn(){ await A.signInWithPopup(auth, new A.GoogleAuthProvider()); },
+    async signOut(){ await A.signOut(auth); },
+    async getSettings(){ const s = await F.getDoc(F.doc(db,"ayarlar","genel")); return s.exists() ? s.data() : {secimAcik:true, duyuru:""}; },
+    async saveSettings(s){ await F.setDoc(F.doc(db,"ayarlar","genel"), s, {merge:true}); },
+    async getTopics(){ const q = await F.getDocs(F.collection(db,"konular")); if (q.empty) return null; return q.docs.map(d => ({id:d.id, ...d.data()})).sort((a,b)=>a.id.localeCompare(b.id)); },
+    async saveTopic(t){ const {id, ...rest} = t; await F.setDoc(F.doc(db,"konular",id), rest); },
+    async deleteTopic(id){ await F.deleteDoc(F.doc(db,"konular",id)); },
+    async seedTopics(){ for (const t of DEFAULT_TOPICS){ const {id,...rest}=t; await F.setDoc(F.doc(db,"konular",id), rest); } },
+    async getMySelection(){ const u=auth.currentUser; if(!u) return null; const s = await F.getDoc(F.doc(db,"secimler",u.uid)); return s.exists() ? toPlain(s) : null; },
+    async saveMySelection(s){
+      const u = auth.currentUser; const ref = F.doc(db,"secimler",u.uid);
+      const ex = await F.getDoc(ref);
+      if (ex.exists()) await F.updateDoc(ref, {...s, guncelleme: ts()});
+      else await F.setDoc(ref, {...s, uid:u.uid, email:u.email, durum:"beklemede", olusturma: ts(), guncelleme: ts()});
+    },
+    async listSelections(){ const q = await F.getDocs(F.collection(db,"secimler")); return q.docs.map(toPlain); },
+    async updateSelection(uid, patch){ await F.updateDoc(F.doc(db,"secimler",uid), {...patch, guncelleme: ts()}); },
+    async deleteSelection(uid){ await F.deleteDoc(F.doc(db,"secimler",uid)); },
+    async getMyAssignment(){ const u=auth.currentUser; if(!u||!u.email) return null; const s = await F.getDoc(F.doc(db,"atamalar",u.email.toLowerCase())); return s.exists() ? toPlain(s) : null; },
+    async listAssignments(){ const q = await F.getDocs(F.collection(db,"atamalar")); return q.docs.map(toPlain); },
+    async saveAssignment(a){ a.email=a.email.trim().toLowerCase(); await F.setDoc(F.doc(db,"atamalar",a.email), {...a, tarih: ts()}); },
+    async deleteAssignment(email){ await F.deleteDoc(F.doc(db,"atamalar",email)); }
+  };
+}
+
+/* =====================================================================
+   UYGULAMA DURUMU
+   ===================================================================== */
+const S = { be:null, user:null, admin:false, demoAdmin:false, topics:DEFAULT_TOPICS, settings:{secimAcik:true,duyuru:""}, cat:"", preTopic:null };
+const topicById = id => S.topics.find(t => t.id === id);
+
+/* ---------- sekmeler ---------- */
+function showTab(name, push=true){
+  if (name === "yonetim" && !S.admin) name = "katsayilar";
+  document.querySelectorAll("nav.tabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.tab===name));
+  document.querySelectorAll("main > section").forEach(s => s.classList.toggle("hidden", s.id !== "v-"+name));
+  if (name==="secim") renderSecim();
+  if (name==="yonetim") renderAdmin();
+  if (name==="konular") renderTopics();
+  if (push && !location.hash.startsWith("#madde-")) history.replaceState(null,"","#"+name);
+}
+document.querySelectorAll("nav.tabs button").forEach(b => b.onclick = () => showTab(b.dataset.tab));
+
+/* ---------- katsayılar listesi ---------- */
+function renderCats(){
+  const cats = [...new Set(MADDELER.map(m=>m.kategori))];
+  $("#cats").innerHTML = [`<button class="chip" data-c="" aria-pressed="${!S.cat}">Tümü</button>`]
+    .concat(cats.map(c => `<button class="chip" data-c="${esc(c)}" aria-pressed="${S.cat===c}">${esc(CATSHORT[c]||c)}</button>`)).join("");
+  $("#cats").querySelectorAll(".chip").forEach(b => b.onclick = () => { S.cat = b.dataset.c; renderCats(); renderGrid(); });
+}
+function currentTerms(){ return norm($("#q").value).split(/\s+/).filter(Boolean); }
+function renderGrid(){
+  const terms = currentTerms();
+  const raw = $("#q").value.trim().toLocaleLowerCase("tr").split(/\s+/).filter(Boolean);
+  const mm = +$("#fMM").value, bio = $("#fBio").value, sort = $("#fSort").value;
+  let list = MADDELER.filter(m =>
+    (!S.cat || m.kategori===S.cat) && m.mm >= mm && (!bio || BIORANK[m.bio] >= BIORANK[bio]) &&
+    terms.every((t,i) => matchTerm(m, t, raw[i]||t)));
+  if (sort==="mm") list.sort((a,b)=>b.mm-a.mm||a.no-b.no);
+  if (sort==="bio") list.sort((a,b)=>BIORANK[b.bio]-BIORANK[a.bio]||a.no-b.no);
+  $("#count").textContent = `${list.length} / ${MADDELER.length} madde gösteriliyor`;
+  if (!list.length){ $("#grid").innerHTML = `<div class="empty">Sonuç bulunamadı. Farklı bir terim deneyin (ör. “ısı”, “akış”, “kemik”).</div>`; return; }
+  $("#grid").innerHTML = list.map(m => `
+    <button class="card" data-no="${m.no}">
+      <span class="no">MADDE ${m.no} · ${esc(CATSHORT[m.kategori]||m.kategori)}</span>
+      <h3>${highlight(m.ad, terms)}</h3>
+      <span class="val math">${highlight(m.deger, terms)}</span>
+      <span class="area">🌿 ${highlight(m.kisaAlan, terms)}</span>
+      <span class="meta"><span class="badge b-mm${m.mm}">Makine müh.: ${DOTS[m.mm]}</span><span class="badge b-bio${m.bio}">Biyomimetik: ${m.bio}</span></span>
+    </button>`).join("");
+  $("#grid").querySelectorAll(".card").forEach(c => c.onclick = () => openItem(+c.dataset.no));
+}
+["#q","#fMM","#fBio","#fSort"].forEach(s => $(s).addEventListener("input", renderGrid));
+
+/* ---------- madde detayı ---------- */
+function openItem(no, push=true){
+  const m = BYNO[no]; if (!m) return;
+  const terms = currentTerms();
+  const rel = S.topics.filter(t => (t.maddeler||[]).includes(no));
+  $("#sheet").innerHTML = `
+    <button class="btn small close" id="closeOv">Kapat ✕</button>
+    <div class="sub">MADDE ${m.no} · ${esc(m.kategori)}</div>
+    <h2>${esc(m.ad)}</h2>
+    <div class="row" style="margin:8px 0 4px"><span class="badge b-mm${m.mm}">Makine müh.: ${DOTS[m.mm]}</span><span class="badge b-bio${m.bio}">Biyomimetik potansiyel: ${m.bio}</span></div>
+    <div class="sec"><h4>Değer veya tanım</h4><div class="math">${highlight(m.deger,terms)}</div><p style="margin:6px 0 0">${highlight(m.anlam,terms)}</p></div>
+    <div class="sec"><h4>Temel bağıntı</h4><div class="formula math">${highlight(m.temel,terms)}</div></div>
+    <div class="sec"><h4>Çıkarım adımları</h4><ol class="steps">${m.adim.map(a=>`<li>${highlight(a,terms)}</li>`).join("")}</ol></div>
+    <div class="sec"><h4>Kullanım ve bağlantı</h4><p style="margin:0">${highlight(m.kullanim,terms)}</p></div>
+    <div class="sec biobox"><p style="margin:0 0 8px"><b>Biyomimetik bağlantı.</b> ${highlight(m.biyoBag,terms)}</p><p style="margin:0"><b>Önerilen çalışma alanları.</b> ${highlight(m.alanlar,terms)}</p></div>
+    ${rel.length ? `<div class="sec"><h4>Bu maddeyi kullanan konular</h4><div class="related">${rel.map(t=>`<button class="btn small" data-t="${esc(t.id)}">${esc(t.baslik)}</button>`).join("")}</div></div>`:""}
+    <div class="row" style="justify-content:space-between;margin-top:18px">
+      <button class="btn small" id="prevI" ${no<=1?"disabled":""}>← Önceki</button>
+      <button class="btn small" id="copyL">Bağlantıyı kopyala</button>
+      <button class="btn small" id="nextI" ${no>=MADDELER.length?"disabled":""}>Sonraki →</button>
+    </div>`;
+  $("#ov").classList.add("open"); document.body.style.overflow="hidden";
+  if (push) history.replaceState(null,"","#madde-"+no);
+  $("#closeOv").onclick = closeItem;
+  $("#prevI").onclick = () => openItem(no-1); $("#nextI").onclick = () => openItem(no+1);
+  $("#copyL").onclick = async e => { try { await navigator.clipboard.writeText(location.href); e.target.textContent="Kopyalandı ✓"; } catch(_){ e.target.textContent = location.href; } };
+  $("#sheet").querySelectorAll("[data-t]").forEach(b => b.onclick = () => { closeItem(); S.preTopic=b.dataset.t; showTab("konular"); setTimeout(()=>document.getElementById("t-"+b.dataset.t)?.scrollIntoView({behavior:"smooth",block:"center"}),50); });
+}
+function closeItem(){ $("#ov").classList.remove("open"); document.body.style.overflow=""; if (location.hash.startsWith("#madde-")) history.replaceState(null,"","#katsayilar"); }
+$("#ov").addEventListener("click", e => { if (e.target.id==="ov") closeItem(); });
+document.addEventListener("keydown", e => { if (e.key==="Escape") closeItem(); });
+
+/* ---------- konu havuzu ---------- */
+function renderTopics(){
+  const terms = norm($("#qt").value).split(/\s+/).filter(Boolean);
+  const list = S.topics.filter(t => { const idx = norm([t.baslik,t.soru,(t.maddeler||[]).map(n=>BYNO[n]?.ad).join(" ")].join(" ")); return terms.every(q=>idx.includes(q)); });
+  $("#topics").innerHTML = list.length ? list.map(t => `
+    <div class="topic ${t.acik===false?"closed":""}" id="t-${esc(t.id)}">
+      <h3>${highlight(t.baslik,terms)}</h3>
+      <div class="refs">${(t.maddeler||[]).map(n => `<span class="refchip" data-no="${n}" title="${esc(BYNO[n]?.ad||"")}">${n}. ${esc((BYNO[n]?.ad||"").split(",")[0])}</span>`).join("")}</div>
+      <p><b>Örnek soru.</b> ${highlight(t.soru,terms)}</p>
+      <div class="foot">
+        <span class="badge ${t.acik===false?"b-mm1":"b-bioYüksek"}">${t.acik===false?"Seçime kapalı":"Seçime açık"}</span>
+        <button class="btn small primary" data-pick="${esc(t.id)}" ${t.acik===false||!S.settings.secimAcik?"disabled":""}>Bu konuyu seç</button>
+      </div>
+    </div>`).join("") : `<div class="empty">Konu bulunamadı.</div>`;
+  $("#topics").querySelectorAll(".refchip").forEach(c => c.onclick = () => openItem(+c.dataset.no));
+  $("#topics").querySelectorAll("[data-pick]").forEach(b => b.onclick = () => { S.preTopic = b.dataset.pick; showTab("secim"); });
+}
+$("#qt").addEventListener("input", renderTopics);
+
+/* ---------- kullanıcı kutusu ---------- */
+function renderUserbox(){
+  const u = S.user;
+  if (!u){ $("#userbox").innerHTML = `<button class="btn small" id="loginTop">Giriş yap</button>`; $("#loginTop").onclick = () => showTab("secim"); }
+  else {
+    $("#userbox").innerHTML = `<span class="who">${esc(u.displayName||u.email)}${S.admin?" · yönetici":""}</span><button class="btn small" id="logoutTop">Çıkış</button>`;
+    $("#logoutTop").onclick = async () => { await S.be.signOut(); };
+  }
+  $("#tabAdmin").classList.toggle("hidden", !S.admin);
+}
+
+/* ---------- öğrenci seçimi ---------- */
+async function renderSecim(){
+  const el = $("#secimBody");
+  if (!S.user){
+    el.innerHTML = S.be.mode==="firebase" ? `
+      <div class="panel"><h2>Ödev seçimi için giriş yapın</h2>
+      <p>Seçiminizin size ait olduğunu doğrulamak için Google hesabınızla (tercihen üniversite e-postanız) giriş yapın.</p>
+      <button class="btn primary" id="gLogin">Google ile giriş yap</button><div class="msg" id="lmsg"></div></div>` : `
+      <div class="panel"><h2>Demo girişi</h2>
+      <p>Firebase henüz bağlanmadığı için giriş bu tarayıcıda taklit edilir. Yönetim panelini görmek için yönetici e-postasıyla (<code>${esc(ADMIN_EMAILS[0])}</code>) giriş yapın.</p>
+      <div class="form"><label>Ad soyad<input id="dName" placeholder="Ayşe Yılmaz"></label><label>E-posta<input id="dMail" type="email" placeholder="ogrenci@universite.edu.tr"></label></div>
+      <div class="row" style="margin-top:12px"><button class="btn primary" id="dLogin">Öğrenci olarak gir</button><button class="btn" id="dAdmin">Yönetici olarak gir</button></div></div>`;
+    if (S.be.mode==="firebase") $("#gLogin").onclick = async () => { try { await S.be.signIn(); } catch(e){ $("#lmsg").className="msg err"; $("#lmsg").textContent="Giriş yapılamadı: "+e.message; } };
+    else {
+      $("#dLogin").onclick = () => S.be.signIn($("#dMail").value || "ogrenci@ornek.edu.tr", $("#dName").value);
+      $("#dAdmin").onclick = () => S.be.signIn(ADMIN_EMAILS[0], "Yönetici");
+    }
+    return;
+  }
+  el.innerHTML = `<div class="panel">Yükleniyor…</div>`;
+  let sel=null, asg=null;
+  try { [sel, asg] = await Promise.all([S.be.getMySelection(), S.be.getMyAssignment()]); }
+  catch(e){ el.innerHTML = `<div class="panel msg err">Veriler okunamadı: ${esc(e.message)}</div>`; return; }
+  const locked = (sel && sel.durum!=="beklemede") || !S.settings.secimAcik;
+  const konuId = S.preTopic || sel?.konuId || "";
+  S.preTopic = null;
+  const openTopics = S.topics.filter(t => t.acik!==false || t.id===sel?.konuId);
+  el.innerHTML = `
+    ${asg ? `<div class="panel" style="border-left:4px solid var(--blue2)"><h2>Size atanan görev</h2>
+      <p><b>${esc(topicById(asg.konuId)?.baslik || asg.konuBaslik || "Özel görev")}</b></p>
+      ${asg.aciklama?`<div class="note">${esc(asg.aciklama)}</div>`:""}</div>`:""}
+    ${sel ? `<div class="panel"><h2>Mevcut seçiminiz</h2>
+      <div class="row"><span class="status s-${esc(sel.durum)}">${DURUM[sel.durum]||esc(sel.durum)}</span>
+      <span>${esc(topicById(sel.atananKonuId||sel.konuId)?.baslik || sel.konuBaslik)}</span></div>
+      ${sel.atananKonuId && sel.atananKonuId!==sel.konuId ? `<p class="msg">Öğretmeniniz konunuzu <b>${esc(topicById(sel.atananKonuId)?.baslik||sel.atananKonuId)}</b> olarak değiştirdi.</p>`:""}
+      ${sel.ogretmenNotu?`<p style="margin:10px 0 4px"><b>Öğretmen notu</b></p><div class="note">${esc(sel.ogretmenNotu)}</div>`:""}
+      </div>`:""}
+    <div class="panel"><h2>${sel?"Seçimi güncelle":"Konu seç"}</h2>
+      ${locked ? `<p class="msg">${!S.settings.secimAcik ? "Seçim dönemi şu an kapalı." : "Seçiminiz değerlendirildiği için artık değiştirilemez. Değişiklik için öğretmeninize başvurun."}</p>`:""}
+      <div class="form">
+        <label>Ad soyad<input id="sAd" maxlength="80" value="${esc(sel?.ad || S.user.displayName || "")}" ${locked?"disabled":""}></label>
+        <label>Öğrenci numarası<input id="sNo" maxlength="20" value="${esc(sel?.ogrenciNo||"")}" ${locked?"disabled":""}></label>
+        <label class="full">Çalışma alanı
+          <select id="sKonu" ${locked?"disabled":""}><option value="">— Seçin —</option>
+          ${openTopics.map(t=>`<option value="${esc(t.id)}" ${t.id===konuId?"selected":""}>${esc(t.baslik)}</option>`).join("")}</select></label>
+        <div class="full"><label style="margin-bottom:4px">Kullanacağınız maddeler</label><div class="checks" id="sMad"></div></div>
+        <label class="full">Ek madde numaraları (virgülle, isteğe bağlı)<input id="sEk" placeholder="ör. 35, 36" ${locked?"disabled":""}></label>
+        <label class="full">Seçtiğiniz problem / canlı ve kısa açıklama<textarea id="sNot" maxlength="2000" placeholder="ör. Kambur balina yüzgeci tüberküllerinin küçük bir rüzgâr türbini palasında perdövitesi geciktirip geciktirmediğini incelemek istiyorum." ${locked?"disabled":""}>${esc(sel?.not||"")}</textarea></label>
+      </div>
+      <div class="row" style="margin-top:14px"><button class="btn green" id="sSave" ${locked?"disabled":""}>${sel?"Güncelle":"Seçimi kaydet"}</button></div>
+      <div class="msg" id="sMsg"></div>
+    </div>`;
+  const chosen = new Set(sel?.maddeler||[]);
+  const drawMad = () => {
+    const t = topicById($("#sKonu").value);
+    const nums = t ? t.maddeler : [];
+    $("#sMad").innerHTML = nums.length ? nums.map(n=>`<label><input type="checkbox" value="${n}" ${chosen.has(n)||!sel?"checked":""} ${locked?"disabled":""}> ${n}. ${esc(BYNO[n]?.ad||"")}</label>`).join("") : `<span class="count">Önce bir çalışma alanı seçin.</span>`;
+    const extra = [...chosen].filter(n=>!nums.includes(n)); if (extra.length && !$("#sEk").value) $("#sEk").value = extra.join(", ");
+  };
+  drawMad(); $("#sKonu").onchange = drawMad;
+  $("#sSave").onclick = async () => {
+    const msg = $("#sMsg"); msg.className="msg";
+    const ad = $("#sAd").value.trim(), no = $("#sNo").value.trim(), kid = $("#sKonu").value;
+    if (ad.length<2 || !no || !kid){ msg.className="msg err"; msg.textContent="Ad soyad, öğrenci numarası ve çalışma alanı zorunludur."; return; }
+    const mad = [...$("#sMad").querySelectorAll("input:checked")].map(i=>+i.value);
+    $("#sEk").value.split(/[,\s;]+/).map(Number).filter(n=>BYNO[n] && !mad.includes(n)).forEach(n=>mad.push(n));
+    const t = topicById(kid);
+    try {
+      $("#sSave").disabled = true;
+      await S.be.saveMySelection({ad, ogrenciNo:no, konuId:kid, konuBaslik:t.baslik, maddeler:mad.slice(0,20), not:$("#sNot").value.trim().slice(0,2000)});
+      msg.className="msg ok"; msg.textContent="Seçiminiz kaydedildi."; setTimeout(renderSecim, 700);
+    } catch(e){ msg.className="msg err"; msg.textContent="Kaydedilemedi: "+e.message; $("#sSave").disabled=false; }
+  };
+}
+
+/* ---------- yönetim ---------- */
+async function renderAdmin(){
+  const el = $("#adminBody");
+  if (!S.admin){ el.innerHTML=""; return; }
+  el.innerHTML = `<div class="panel">Yükleniyor…</div>`;
+  let sels=[], asgs=[];
+  try { [sels, asgs] = await Promise.all([S.be.listSelections(), S.be.listAssignments()]); }
+  catch(e){ el.innerHTML = `<div class="panel msg err">Okunamadı: ${esc(e.message)}. firestore.rules dosyasındaki yönetici e-postasını kontrol edin.</div>`; return; }
+  sels.sort((a,b)=>String(a.ad).localeCompare(String(b.ad),"tr"));
+  const counts = {}; sels.forEach(s => { const k=s.atananKonuId||s.konuId; counts[k]=(counts[k]||0)+1; });
+  const topicOpts = sel => `<option value="">—</option>` + S.topics.map(t=>`<option value="${esc(t.id)}" ${t.id===sel?"selected":""}>${esc(t.baslik)}</option>`).join("");
+  el.innerHTML = `
+    <div class="panel"><h2>Genel ayarlar</h2>
+      <div class="form">
+        <label>Seçim dönemi<select id="aAcik"><option value="1" ${S.settings.secimAcik?"selected":""}>Açık</option><option value="0" ${!S.settings.secimAcik?"selected":""}>Kapalı</option></select></label>
+        <label class="full">Duyuru (sitenin üstünde görünür)<input id="aDuyuru" value="${esc(S.settings.duyuru||"")}" placeholder="ör. Seçimler 20 Aralık'ta kapanacaktır."></label>
+      </div>
+      <div class="row" style="margin-top:12px"><button class="btn primary" id="aSaveSet">Ayarları kaydet</button><span class="msg" id="aSetMsg"></span></div>
+    </div>
+
+    <div class="panel"><h2>Öğrenci seçimleri (${sels.length})</h2>
+      <div class="row" style="margin-bottom:10px">
+        <input id="aFilter" placeholder="Ad, numara, e-posta veya konuda ara" style="flex:1;min-width:200px;padding:7px 10px;border:1px solid var(--line);border-radius:8px">
+        <select id="aDurumF" class="f"><option value="">Tüm durumlar</option>${Object.entries(DURUM).map(([k,v])=>`<option value="${k}">${v}</option>`).join("")}</select>
+        <button class="btn" id="aCsv">CSV indir</button>
+      </div>
+      <div class="tablewrap"><table class="adm"><thead><tr><th>Öğrenci</th><th>Seçilen konu ve açıklama</th><th style="width:150px">Durum</th><th style="width:210px">Atanan konu</th><th style="width:230px">Öğretmen notu</th><th></th></tr></thead>
+      <tbody id="aRows"></tbody></table></div>
+    </div>
+
+    <div class="panel"><h2>E-postaya görev ata</h2>
+      <p class="count" style="margin:0 0 10px">Henüz seçim yapmamış bir öğrenciye görev atayın. Öğrenci aynı e-postayla giriş yaptığında görevi görür.</p>
+      <div class="form">
+        <label>Öğrenci e-postası<input id="gEmail" type="email"></label>
+        <label>Konu<select id="gKonu">${topicOpts("")}</select></label>
+        <label class="full">Açıklama<textarea id="gAcik" placeholder="Görev ayrıntıları, teslim tarihi…"></textarea></label>
+      </div>
+      <div class="row" style="margin-top:12px"><button class="btn primary" id="gSave">Görevi ata</button><span class="msg" id="gMsg"></span></div>
+      ${asgs.length?`<div class="tablewrap" style="margin-top:14px"><table class="adm"><thead><tr><th>E-posta</th><th>Konu</th><th>Açıklama</th><th></th></tr></thead><tbody>
+        ${asgs.map(a=>`<tr><td>${esc(a.email)}</td><td>${esc(topicById(a.konuId)?.baslik||a.konuBaslik||"")}</td><td>${esc(a.aciklama||"")}</td><td><button class="btn small danger" data-dela="${esc(a.email)}">Sil</button></td></tr>`).join("")}
+      </tbody></table></div>`:""}
+    </div>
+
+    <div class="panel"><h2>Konu havuzu</h2>
+      <div class="stats" style="margin-bottom:14px">${S.topics.map(t=>`<div class="stat"><span>${esc(t.baslik)}</span><b>${counts[t.id]||0}</b></div>`).join("")}</div>
+      <div class="tablewrap"><table class="adm"><thead><tr><th style="width:70px">Kimlik</th><th>Başlık</th><th style="width:120px">Maddeler</th><th>Örnek soru</th><th style="width:90px">Açık</th><th style="width:140px"></th></tr></thead><tbody id="aTopics"></tbody></table></div>
+      <div class="row" style="margin-top:12px"><button class="btn" id="tAdd">+ Yeni konu</button><button class="btn" id="tSeed">Varsayılan 16 konuyu yükle</button>
+      ${S.be.mode==="demo"?`<button class="btn danger" id="demoReset">Demo verilerini sıfırla</button>`:""}<span class="msg" id="tMsg"></span></div>
+    </div>`;
+
+  // ayarlar
+  $("#aSaveSet").onclick = async () => { try { await S.be.saveSettings({secimAcik:$("#aAcik").value==="1", duyuru:$("#aDuyuru").value.trim()}); S.settings = await S.be.getSettings(); renderDuyuru(); $("#aSetMsg").className="msg ok"; $("#aSetMsg").textContent="Kaydedildi."; } catch(e){ $("#aSetMsg").className="msg err"; $("#aSetMsg").textContent=e.message; } };
+
+  // seçim satırları
+  const drawRows = () => {
+    const q = norm($("#aFilter").value), dF = $("#aDurumF").value;
+    const rows = sels.filter(s => (!dF || s.durum===dF) && norm([s.ad,s.ogrenciNo,s.email,s.konuBaslik,s.not].join(" ")).includes(q));
+    $("#aRows").innerHTML = rows.length ? rows.map(s => `<tr data-uid="${esc(s.uid)}">
+      <td><b>${esc(s.ad)}</b><br>${esc(s.ogrenciNo)}<br><span class="count">${esc(s.email)}</span></td>
+      <td><b>${esc(topicById(s.konuId)?.baslik||s.konuBaslik)}</b><br><span class="count">Maddeler: ${(s.maddeler||[]).join(", ")||"—"}</span>${s.not?`<div style="margin-top:4px">${esc(s.not)}</div>`:""}</td>
+      <td><select data-f="durum">${Object.entries(DURUM).map(([k,v])=>`<option value="${k}" ${s.durum===k?"selected":""}>${v}</option>`).join("")}</select></td>
+      <td><select data-f="atananKonuId">${topicOpts(s.atananKonuId||"")}</select></td>
+      <td><textarea data-f="ogretmenNotu">${esc(s.ogretmenNotu||"")}</textarea></td>
+      <td><button class="btn small primary" data-save>Kaydet</button><br><button class="btn small danger" data-del style="margin-top:4px">Sil</button></td></tr>`).join("")
+      : `<tr><td colspan="6" class="count">Kayıt yok.</td></tr>`;
+    $("#aRows").querySelectorAll("tr[data-uid]").forEach(tr => {
+      const uid = tr.dataset.uid;
+      tr.querySelector("[data-save]").onclick = async e => {
+        const patch = {}; tr.querySelectorAll("[data-f]").forEach(i => patch[i.dataset.f] = i.value);
+        try { await S.be.updateSelection(uid, patch); Object.assign(sels.find(s=>s.uid===uid), patch); e.target.textContent="✓"; setTimeout(()=>e.target.textContent="Kaydet",1200); }
+        catch(err){ e.target.textContent="Hata"; console.error(err); }
+      };
+      tr.querySelector("[data-del]").onclick = async e => {
+        if (e.target.dataset.c !== "1"){ e.target.dataset.c="1"; e.target.textContent="Emin misiniz?"; return; }
+        await S.be.deleteSelection(uid); sels = sels.filter(s=>s.uid!==uid); drawRows();
+      };
+    });
+  };
+  $("#aFilter").oninput = drawRows; $("#aDurumF").onchange = drawRows; drawRows();
+
+  $("#aCsv").onclick = () => {
+    const head = ["Ad","Öğrenci no","E-posta","Seçilen konu","Atanan konu","Maddeler","Açıklama","Durum","Öğretmen notu","Güncelleme"];
+    const lines = [head].concat(sels.map(s => [s.ad,s.ogrenciNo,s.email,topicById(s.konuId)?.baslik||s.konuBaslik,topicById(s.atananKonuId)?.baslik||"",(s.maddeler||[]).join(" "),s.not,DURUM[s.durum]||s.durum,s.ogretmenNotu,s.guncelleme]));
+    const csv = "﻿" + lines.map(r => r.map(v => `"${String(v??"").replace(/"/g,'""')}"`).join(";")).join("\r\n");
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"})); a.download = "odev_secimleri.csv"; a.click();
+  };
+
+  // görev atama
+  $("#gSave").onclick = async () => {
+    const email = $("#gEmail").value.trim(), kid = $("#gKonu").value;
+    if (!email.includes("@") || !kid){ $("#gMsg").className="msg err"; $("#gMsg").textContent="E-posta ve konu gerekli."; return; }
+    try { await S.be.saveAssignment({email, konuId:kid, konuBaslik:topicById(kid).baslik, aciklama:$("#gAcik").value.trim()}); renderAdmin(); }
+    catch(e){ $("#gMsg").className="msg err"; $("#gMsg").textContent=e.message; }
+  };
+  el.querySelectorAll("[data-dela]").forEach(b => b.onclick = async () => { await S.be.deleteAssignment(b.dataset.dela); renderAdmin(); });
+
+  // konular
+  const drawTopics = () => {
+    $("#aTopics").innerHTML = S.topics.map(t => `<tr data-id="${esc(t.id)}">
+      <td>${esc(t.id)}</td>
+      <td><textarea data-k="baslik">${esc(t.baslik)}</textarea></td>
+      <td><input data-k="maddeler" value="${esc((t.maddeler||[]).join(", "))}"></td>
+      <td><textarea data-k="soru">${esc(t.soru)}</textarea></td>
+      <td><select data-k="acik"><option value="1" ${t.acik!==false?"selected":""}>Açık</option><option value="0" ${t.acik===false?"selected":""}>Kapalı</option></select></td>
+      <td><button class="btn small primary" data-ts>Kaydet</button> <button class="btn small danger" data-td>Sil</button></td></tr>`).join("");
+    $("#aTopics").querySelectorAll("tr").forEach(tr => {
+      const id = tr.dataset.id; const g = k => tr.querySelector(`[data-k=${k}]`).value;
+      tr.querySelector("[data-ts]").onclick = async e => {
+        const t = {id, baslik:g("baslik").trim(), soru:g("soru").trim(), maddeler:g("maddeler").split(/[,\s;]+/).map(Number).filter(n=>BYNO[n]), acik:g("acik")==="1"};
+        try { await S.be.saveTopic(t); await loadTopics(); e.target.textContent="✓"; setTimeout(()=>e.target.textContent="Kaydet",1200); } catch(err){ $("#tMsg").className="msg err"; $("#tMsg").textContent=err.message; }
+      };
+      tr.querySelector("[data-td]").onclick = async e => {
+        if (e.target.dataset.c!=="1"){ e.target.dataset.c="1"; e.target.textContent="Emin misiniz?"; return; }
+        await S.be.deleteTopic(id); await loadTopics(); drawTopics();
+      };
+    });
+  };
+  drawTopics();
+  $("#tAdd").onclick = async () => {
+    const n = S.topics.length ? Math.max(...S.topics.map(t=>parseInt(t.id.replace(/\D/g,""))||0))+1 : 1;
+    const t = {id:"k"+String(n).padStart(2,"0"), baslik:"Yeni konu", soru:"", maddeler:[], acik:false};
+    await S.be.saveTopic(t); await loadTopics(); drawTopics();
+  };
+  $("#tSeed").onclick = async () => { await S.be.seedTopics(); await loadTopics(); renderAdmin(); };
+  if ($("#demoReset")) $("#demoReset").onclick = async e => { if (e.target.dataset.c!=="1"){ e.target.dataset.c="1"; e.target.textContent="Tüm demo verileri silinsin mi?"; return; } await S.be.resetDemo(); location.hash="#katsayilar"; location.reload(); };
+}
+
+/* ---------- başlatma ---------- */
+async function loadTopics(){ try { const t = await S.be.getTopics(); S.topics = t && t.length ? t : DEFAULT_TOPICS; } catch(e){ S.topics = DEFAULT_TOPICS; } }
+function renderDuyuru(){ $("#duyuru").innerHTML = S.settings.duyuru ? `<div class="banner info">📢 ${esc(S.settings.duyuru)}</div>` : ""; }
+function route(){
+  const h = location.hash.slice(1);
+  if (h.startsWith("madde-")){ showTab("katsayilar", false); openItem(+h.slice(6), false); }
+  else if (["katsayilar","konular","secim","belgeler","yonetim"].includes(h)) showTab(h, false);
+}
+window.addEventListener("hashchange", route);
+
+(async function init(){
+  renderCats(); renderGrid();
+  if (FIREBASE_CONFIG){
+    try { S.be = await FirebaseBackend(FIREBASE_CONFIG); }
+    catch(e){ console.error(e); $("#modeBanner").innerHTML = `<div class="banner demo">Firebase yüklenemedi (${esc(e.message)}). Demo moduna geçildi.</div>`; S.be = DemoBackend(); }
+  } else S.be = DemoBackend();
+  if (S.be.mode==="demo" && !$("#modeBanner").innerHTML)
+    $("#modeBanner").innerHTML = `<div class="banner demo"><b>Demo modu.</b> Firebase bağlanmadığı için seçimler yalnızca bu tarayıcıda saklanır. Kurulum için README dosyasına bakın.</div>`;
+  try { S.settings = await S.be.getSettings(); } catch(e){}
+  renderDuyuru();
+  await loadTopics();
+  S.be.onUser(async u => {
+    S.user = u; S.admin = !!u && isAdminEmail(u.email);
+    renderUserbox();
+    const active = document.querySelector('nav.tabs button[aria-selected=true]')?.dataset.tab;
+    if (active==="secim") renderSecim();
+    if (active==="yonetim") S.admin ? renderAdmin() : showTab("katsayilar");
+    renderTopics();
+  });
+  route();
+})();
+</script>
+</body>
+</html>
