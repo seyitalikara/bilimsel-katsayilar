@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ödev Görevlendirme Sistemi</title>
+<meta name="description" content="Derslere göre ödev seçimi, takibi ve yönetimi.">
+<style>
+:root{
+  --ink:#1c2b36; --muted:#5b6b78; --line:#d9e1e7; --bg:#f6f8fa; --card:#fff;
+  --blue:#183F57; --blue2:#17517C; --blueL:#e2eaf0;
+  --green:#2E6B45; --greenL:#eef6f0; --greenM:#d9eddf;
+  --amber:#8a5a00; --amberL:#fff4dc; --red:#9b2c2c; --redL:#fde8e8; --violet:#5b3c8c; --violetL:#efe9f8;
+  --radius:10px; --shadow:0 1px 2px rgba(16,32,48,.06),0 4px 14px rgba(16,32,48,.06);
+}
+*{box-sizing:border-box} html,body{margin:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5;font-size:15px}
+a{color:var(--blue2)} button,input,select,textarea{font:inherit;color:inherit}
+header.top{background:var(--blue);color:#fff}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+.top .wrap{display:flex;align-items:center;gap:16px;padding-top:18px;flex-wrap:wrap}
+.brand h1{font-size:20px;margin:0;font-weight:650} .brand p{margin:2px 0 0;font-size:13px;opacity:.8}
+.userbox{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:13px}
+nav.tabs{display:flex;gap:4px;margin-top:14px;width:100%;overflow-x:auto}
+nav.tabs button{background:transparent;border:0;color:#cfe0ec;padding:10px 14px;border-radius:8px 8px 0 0;cursor:pointer;white-space:nowrap;font-weight:550}
+nav.tabs button[aria-selected=true]{background:var(--bg);color:var(--blue)}
+nav.tabs button:hover:not([aria-selected=true]){color:#fff;background:rgba(255,255,255,.08)}
+main{padding:22px 0 60px}
+.banner{border-radius:var(--radius);padding:10px 14px;margin-bottom:16px;font-size:14px}
+.banner.warn{background:var(--amberL);color:var(--amber);border:1px solid #f0d9a6}
+.banner.info{background:var(--blueL);color:var(--blue);border:1px solid #c9d8e4}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 12px;cursor:pointer;font-weight:550;font-size:14px}
+.btn:hover{border-color:#b7c5d0} .btn.primary{background:var(--blue2);border-color:var(--blue2);color:#fff} .btn.primary:hover{background:var(--blue)}
+.btn.green{background:var(--green);border-color:var(--green);color:#fff} .btn.danger{color:var(--red);border-color:#e7c3c3}
+.btn.small{padding:4px 9px;font-size:13px} .btn:disabled{opacity:.5;cursor:not-allowed}
+.top .btn{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.25);color:#fff}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--blue2);border-color:var(--blue2);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px}
+.card h3{margin:0;font-size:16px;line-height:1.3} .card p{margin:0;font-size:14px;white-space:pre-line}
+.card .foot{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:6px}
+.card.dim{opacity:.62} .card.mine{border-color:var(--green);box-shadow:0 0 0 2px var(--greenM)}
+.badge{font-size:12px;border-radius:6px;padding:2px 8px;white-space:nowrap;display:inline-block}
+.b-ders{background:var(--blueL);color:var(--blue)} .b-kat{background:#f1f3f5;color:#44535f} .b-mudek{background:var(--violetL);color:var(--violet)}
+.b-bos{background:var(--greenL);color:var(--green)} .b-dolu{background:var(--redL);color:var(--red)} .b-benim{background:var(--greenM);color:var(--green);font-weight:650} .b-kapali{background:#f1f3f5;color:var(--muted)}
+.d-secildi{background:var(--blueL);color:var(--blue)} .d-hazirlaniyor{background:var(--amberL);color:var(--amber)} .d-teslim{background:var(--greenL);color:var(--green)}
+.d-degerlendirildi{background:var(--greenM);color:var(--green);font-weight:650} .d-iptal{background:var(--redL);color:var(--red)}
+.metarow{display:flex;gap:6px;flex-wrap:wrap}
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);margin-bottom:16px}
+.panel h2{margin:0 0 12px;font-size:18px} .panel h3{margin:14px 0 8px;font-size:15px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px} .form .full{grid-column:1/-1}
+.form label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;color:#3a4a56}
+.form input,.form select,.form textarea,.inp{border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-weight:400;background:#fff}
+.form textarea{min-height:80px;resize:vertical}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.toolbar .grow{flex:1;min-width:200px}
+.msg{font-size:14px} .msg.ok{color:var(--green)} .msg.err{color:var(--red)}
+.empty{padding:30px;text-align:center;color:var(--muted);background:#fff;border:1px dashed var(--line);border-radius:var(--radius)}
+.tablewrap{overflow-x:auto}
+table.t{border-collapse:collapse;width:100%;font-size:13px}
+table.t th,table.t td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+table.t th{background:var(--blueL);color:var(--blue);position:sticky;top:0;white-space:nowrap}
+table.t select,table.t input,table.t textarea{border:1px solid var(--line);border-radius:6px;padding:4px 6px;font-size:13px;width:100%;background:#fff}
+table.t textarea{min-height:34px}
+.sub{color:var(--muted);font-size:12px}
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:14px;box-shadow:var(--shadow)}
+.stat h3{margin:0 0 8px;font-size:15px}
+.kpis{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted)} .kpis b{display:block;font-size:20px;color:var(--ink)}
+.bar{display:flex;height:10px;border-radius:5px;overflow:hidden;background:#eef1f4;margin:10px 0 6px}
+.bar span{display:block;height:100%}
+.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--muted)} .legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.subtabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.subtabs button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 12px;cursor:pointer;font-weight:550;font-size:14px}
+.subtabs button[aria-selected=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.overlay{position:fixed;inset:0;background:rgba(16,32,48,.45);display:none;align-items:flex-start;justify-content:center;padding:40px 16px;overflow:auto;z-index:50}
+.overlay.open{display:flex}
+.sheet{background:#fff;border-radius:14px;max-width:720px;width:100%;padding:22px 26px;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.sheet h2{margin:0 0 14px;font-size:19px}
+details summary{cursor:pointer;font-weight:600}
+footer{color:var(--muted);font-size:12px;text-align:center;padding:20px}
+.hidden{display:none!important}
+@media (max-width:760px){.form,.cols{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <h1>Ödev Görevlendirme Sistemi</h1>
+      <p>Derslere göre ödev seçimi ve takibi</p>
+    </div>
+    <div class="userbox" id="userbox"></div>
+    <nav class="tabs" role="tablist">
+      <button role="tab" data-tab="odevler" aria-selected="true">Ödevler</button>
+      <button role="tab" data-tab="hesap" aria-selected="false" id="tabHesap">Giriş / Kayıt</button>
+      <button role="tab" data-tab="yonetim" aria-selected="false" id="tabYonetim" class="hidden">Yönetim</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div id="ustBanner"></div>
+  <section id="v-odevler"></section>
+  <section id="v-hesap" class="hidden"></section>
+  <section id="v-yonetim" class="hidden"></section>
+</main>
+<div class="overlay" id="ov" role="dialog" aria-modal="true"><div class="sheet" id="sheet"></div></div>
+<footer>Ödev görevlendirme sistemi · <a href="#yonetim">Öğretmen girişi</a> · <a href="./">Ders sitesi</a></footer>
+
+<script>
+/* =====================================================================
+   AYAR — Google Apps Script web uygulamasının ".../exec" adresini yazın.
+   ===================================================================== */
+const API_URL = "";
+/* ===================================================================== */
+
+const DURUM = {secildi:"Seçildi", hazirlaniyor:"Hazırlanıyor", teslim:"Teslim edildi", degerlendirildi:"Değerlendirildi", iptal:"İptal"};
+const DRENK = {secildi:"#17517C", hazirlaniyor:"#d39b2a", teslim:"#3C8D5A", degerlendirildi:"#2E6B45"};
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm = s => String(s||"").toLocaleLowerCase("tr").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/ı/g,"i");
+const kv = (() => { try { localStorage.setItem("__t","1"); localStorage.removeItem("__t"); return localStorage; } catch(e){ const m={}; return {getItem:k=>m[k]??null,setItem:(k,v)=>m[k]=v,removeItem:k=>delete m[k]}; } })();
+const ses = (() => { try { sessionStorage.setItem("__t","1"); sessionStorage.removeItem("__t"); return sessionStorage; } catch(e){ return kv; } })();
+
+const S = {
+  token: kv.getItem("ogr_token"), adminToken: ses.getItem("adm_token"),
+  pub: null, ben: null, adm: null, hata: "",
+  ui: { tab:"odevler", ders:"", filtre:"bos", ara:"", admTab:"pano", admDers:"", admDurum:"aktif", admAra:"", ogrAra:"" }
+};
+const dersAd = id => (S.adm?.dersler.find(d=>d.id===id) || S.pub?.dersler.find(d=>d.id===id) || {}).ad || "";
+
+/* ---------------- API ---------------- */
+async function api(body){
+  if (!API_URL) throw new Error("Sistem henüz bağlanmadı (API_URL boş).");
+  const r = await fetch(API_URL, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify(body)});
+  if (!r.ok) throw new Error("Sunucuya ulaşılamadı ("+r.status+").");
+  const d = await r.json();
+  if (d.oturumYok){
+    if (body.token && body.token === S.adminToken){ S.adminToken = null; S.adm = null; ses.removeItem("adm_token"); }
+    else { S.token = null; S.ben = null; kv.removeItem("ogr_token"); }
+  }
+  return d;
+}
+function uygula(d){
+  if (!d) return;
+  if (d.odevler && d.ayarlar && !Array.isArray(d.ayarlar)) S.pub = {dersler:d.dersler, odevler:d.odevler, ayarlar:d.ayarlar};
+  if (d.oturumGecerli === false && S.token){ S.token=null; S.ben=null; kv.removeItem("ogr_token"); }
+  if (d.ben) S.ben = d.ben;
+  if (d.token && d.ben){ S.token = d.token; kv.setItem("ogr_token", d.token); }
+  if (Array.isArray(d.ayarlar)) { S.adm = d; if (d.token){ S.adminToken = d.token; ses.setItem("adm_token", d.token); } }
+}
+async function yukle(){
+  if (!API_URL) return;
+  try {
+    uygula(await api({islem:"durum", token:S.token||undefined}));
+    if (S.token) uygula(await api({islem:"ben", token:S.token}));
+    S.hata = "";
+  } catch(e){ S.hata = e.message; }
+}
+async function admYukle(){
+  if (!S.adminToken) return;
+  try { const d = await api({islem:"adminVeri", token:S.adminToken}); if (d.ok) uygula(d); else if (!d.oturumYok) toast(d.hata, true); } catch(e){ toast(e.message, true); }
+}
+/* İşlem yap, sonucu uygula, mesajı göster */
+async function islem(body, msgEl, btn){
+  if (btn) btn.disabled = true;
+  try {
+    const d = await api(body);
+    if (d.ok){ uygula(d); render(); toast(d.mesaj || "Tamam."); return d; }
+    render(); toast(d.hata || "İşlem yapılamadı.", true); return null;
+  } catch(e){ toast(e.message, true); if (btn) btn.disabled = false; return null; }
+}
+let toastT;
+function toast(m, err){
+  let el = $("#toast");
+  if (!el){ el = document.createElement("div"); el.id="toast"; el.style.cssText="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);max-width:90vw;padding:10px 16px;border-radius:10px;font-size:14px;z-index:99;box-shadow:0 6px 24px rgba(0,0,0,.2)"; document.body.appendChild(el); }
+  el.textContent = m; el.style.background = err ? "#fde8e8" : "#eef6f0"; el.style.color = err ? "#9b2c2c" : "#2E6B45"; el.style.border = "1px solid " + (err ? "#e7c3c3" : "#bfdcc8"); el.style.display="block";
+  clearTimeout(toastT); toastT = setTimeout(()=>el.style.display="none", err ? 7000 : 4000);
+}
+
+/* ---------------- sekmeler ---------------- */
+function showTab(name, push=true){
+  S.ui.tab = name;
+  document.querySelectorAll("nav.tabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.tab===name));
+  document.querySelectorAll("main > section").forEach(s => s.classList.toggle("hidden", s.id !== "v-"+name));
+  if (push) history.replaceState(null, "", "#"+name);
+  render();
+}
+document.querySelectorAll("nav.tabs button").forEach(b => b.onclick = () => showTab(b.dataset.tab));
+window.addEventListener("hashchange", () => { const h = location.hash.slice(1); if (["odevler","hesap","yonetim"].includes(h)) showTab(h, false); });
+
+function render(){
+  renderUst();
+  if (S.ui.tab==="odevler") renderOdevler();
+  if (S.ui.tab==="hesap") renderHesap();
+  if (S.ui.tab==="yonetim") renderYonetim();
+}
+function renderUst(){
+  const ub = $("#userbox"); const p = [];
+  if (S.ben) p.push(`<span>${esc(S.ben.ad)} · ${esc(S.ben.no)}</span><button class="btn small" id="cikisO">Çıkış</button>`);
+  if (S.adminToken) p.push(`<span>Yönetici</span><button class="btn small" id="cikisA">Yönetici çıkışı</button>`);
+  ub.innerHTML = p.join("");
+  $("#cikisO") && ($("#cikisO").onclick = async () => { const t=S.token; S.token=null; S.ben=null; kv.removeItem("ogr_token"); try{ await api({islem:"cikis",token:t}); }catch(e){} await yukle(); render(); });
+  $("#cikisA") && ($("#cikisA").onclick = async () => { const t=S.adminToken; S.adminToken=null; S.adm=null; ses.removeItem("adm_token"); try{ await api({islem:"cikis",token:t}); }catch(e){} showTab("odevler"); });
+  $("#tabHesap").textContent = S.ben ? "Ödevlerim" : "Giriş / Kayıt";
+  $("#tabYonetim").classList.toggle("hidden", !S.adminToken && S.ui.tab!=="yonetim");
+  const b = [];
+  if (!API_URL) b.push(`<div class="banner warn"><b>Sistem henüz bağlanmadı.</b> Öğretmen kurulumu tamamlayınca ödevler burada görünecek.</div>`);
+  else if (S.hata) b.push(`<div class="banner warn">Sunucuya ulaşılamadı: ${esc(S.hata)}</div>`);
+  if (S.pub?.ayarlar?.duyuru) b.push(`<div class="banner info">📢 ${esc(S.pub.ayarlar.duyuru)}</div>`);
+  $("#ustBanner").innerHTML = b.join("");
+}
+
+/* ---------------- ÖDEVLER (öğrenci) ---------------- */
+function aktifSecimler(){ return (S.ben?.secimler||[]).filter(s => s.durum!=="iptal"); }
+function renderOdevler(){
+  const el = $("#v-odevler");
+  if (!S.pub){ el.innerHTML = API_URL && !S.hata ? `<div class="panel">Ödevler yükleniyor…</div>` : ""; return; }
+  const {dersler, odevler, ayarlar} = S.pub;
+  if (!dersler.length){ el.innerHTML = `<div class="empty">Henüz yayınlanmış ders yok.</div>`; return; }
+  if (S.ui.ders && !dersler.some(d=>d.id===S.ui.ders)) S.ui.ders = "";
+  const benim = aktifSecimler();
+  const dersSay = id => benim.filter(s=>s.dersId===id).length;
+  const terms = norm(S.ui.ara).split(/\s+/).filter(Boolean);
+  const list = odevler.filter(o => (!S.ui.ders || o.dersId===S.ui.ders)
+    && (S.ui.filtre!=="bos" || (!o.dolu && o.acik) || o.benim) && (S.ui.filtre!=="dolu" || o.dolu)
+    && terms.every(t => norm([o.baslik,o.aciklama,o.kategori,o.mudek,dersAd(o.dersId)].join(" ")).includes(t)));
+  const ders = dersler.find(d=>d.id===S.ui.ders);
+  el.innerHTML = `
+    <div class="chips">${[{id:"",ad:"Tüm dersler"}].concat(dersler).map(d=>`<button class="chip" data-ders="${esc(d.id)}" aria-pressed="${S.ui.ders===d.id}">${esc(d.ad)}${d.id?` <span class="sub" style="color:inherit;opacity:.75">(${odevler.filter(o=>o.dersId===d.id&&!o.dolu&&o.acik).length} boş)</span>`:""}</button>`).join("")}</div>
+    ${ders?.aciklama ? `<div class="banner info">${esc(ders.aciklama)}</div>` : ""}
+    ${ders && !ders.secimAcik ? `<div class="banner warn">Bu derste ödev seçimi şu an kapalı.</div>` : ""}
+    ${!S.ben ? `<div class="banner info">Ödev seçmek için <a href="#hesap">giriş yapın veya kayıt olun</a>. Her ödev ${ayarlar.dersBasina>1?"kontenjanı dolana kadar":"yalnızca bir öğrenciye"} verilir; her derste ${ayarlar.dersBasina} ödev alabilirsiniz.</div>` : ""}
+    <div class="toolbar">
+      <input class="inp grow" id="ara" placeholder="Ödevlerde ara (başlık, kategori, MÜDEK çıktısı…)" value="${esc(S.ui.ara)}">
+      <select class="inp" id="filtre"><option value="">Tümü</option><option value="bos" ${S.ui.filtre==="bos"?"selected":""}>Yalnızca boşlar</option><option value="dolu" ${S.ui.filtre==="dolu"?"selected":""}>Yalnızca dolular</option></select>
+      <button class="btn small" id="yenile">↻ Yenile</button>
+    </div>
+    <div class="grid">${list.length ? list.map(o => {
+      const d = dersler.find(x=>x.id===o.dersId) || {};
+      const secilebilir = S.ben && !o.benim && !o.dolu && o.acik && d.secimAcik && dersSay(o.dersId) < ayarlar.dersBasina;
+      const rozet = o.benim ? `<span class="badge b-benim">✔ Sizin ödeviniz</span>` : o.dolu ? `<span class="badge b-dolu">● Dolu${o.sahipler?": "+esc(o.sahipler.join(", ")):""}</span>` : !o.acik ? `<span class="badge b-kapali">Seçime kapalı</span>` : `<span class="badge b-bos">○ Boş${o.kontenjan>1?` · ${o.kontenjan-o.alan}/${o.kontenjan} yer`:""}</span>`;
+      return `<div class="card ${o.benim?"mine":(o.dolu||!o.acik)?"dim":""}">
+        <div class="metarow">${!S.ui.ders?`<span class="badge b-ders">${esc(d.ad)}</span>`:""}${o.kategori?`<span class="badge b-kat">${esc(o.kategori)}</span>`:""}${o.kontenjan>1?`<span class="badge b-kat">${o.kontenjan} kişilik</span>`:""}</div>
+        <h3>${esc(o.baslik)}</h3>
+        ${o.aciklama?`<p>${esc(o.aciklama)}</p>`:""}
+        ${o.mudek?`<div><span class="badge b-mudek">MÜDEK: ${esc(o.mudek)}</span></div>`:""}
+        <div class="foot">${rozet}${secilebilir?`<button class="btn small green" data-sec="${esc(o.id)}">Bu ödevi seç</button>`:""}</div>
+      </div>`; }).join("") : `<div class="empty">Bu filtreye uyan ödev yok.</div>`}</div>`;
+  el.querySelectorAll("[data-ders]").forEach(b => b.onclick = () => { S.ui.ders = b.dataset.ders; renderOdevler(); });
+  $("#ara").oninput = e => { S.ui.ara = e.target.value; const p = e.target.selectionStart; renderOdevler(); $("#ara").focus(); $("#ara").setSelectionRange(p,p); };
+  $("#filtre").onchange = e => { S.ui.filtre = e.target.value; renderOdevler(); };
+  $("#yenile").onclick = async e => { e.target.disabled = true; await yukle(); render(); };
+  el.querySelectorAll("[data-sec]").forEach(b => b.onclick = async () => {
+    const o = odevler.find(x=>x.id===b.dataset.sec);
+    if (!confirm(`"${o.baslik}" ödevini seçmek istiyor musunuz?\n\nDers: ${dersAd(o.dersId)}\nSeçiminiz öğretmeninize bildirilecek.`)) return;
+    b.textContent = "Kaydediliyor…";
+    await islem({islem:"sec", token:S.token, odevId:o.id}, null, b);
+  });
+}
+
+/* ---------------- HESAP (öğrenci) ---------------- */
+function renderHesap(){
+  const el = $("#v-hesap");
+  if (!API_URL){ el.innerHTML = ""; return; }
+  if (!S.ben){
+    const a = S.pub?.ayarlar || {};
+    el.innerHTML = `<div class="cols">
+      <div class="panel"><h2>Giriş</h2>
+        <form class="form" id="fGiris" autocomplete="on">
+          <label class="full">Öğrenci no veya okul e-postası<input id="gK" name="username" autocomplete="username" required maxlength="120"></label>
+          <label class="full">Şifre<input id="gS" type="password" name="password" autocomplete="current-password" required maxlength="100"></label>
+          <div class="full"><button class="btn primary" type="submit">Giriş yap</button></div>
+        </form>
+        <p class="sub" style="margin-top:12px">Şifrenizi unuttuysanız öğretmeninizden sıfırlamasını isteyin.</p></div>
+      <div class="panel"><h2>Kayıt ol</h2>
+        ${a.kayitAcik===false ? `<p>Yeni kayıtlar şu an kapalı.</p>` : `
+        <form class="form" id="fKayit" autocomplete="on">
+          <label>Öğrenci numarası<input id="kNo" required maxlength="20" pattern="[A-Za-z0-9]{3,20}"></label>
+          <label>Ad soyad<input id="kAd" required maxlength="80" autocomplete="name"></label>
+          <label class="full">Okul e-postası<input id="kE" type="email" required maxlength="120" autocomplete="email" placeholder="${a.alanAdi?"ornek@"+esc(a.alanAdi.split(/[,\s]+/)[0].replace(/^@/,"")):"ornek@ogrenci.universite.edu.tr"}"></label>
+          <label>Şifre (en az 6 karakter)<input id="kS" type="password" required minlength="6" maxlength="100" autocomplete="new-password"></label>
+          <label>Şifre (tekrar)<input id="kS2" type="password" required minlength="6" maxlength="100" autocomplete="new-password"></label>
+          <div class="full"><button class="btn green" type="submit">Kayıt ol</button></div>
+        </form>`}</div>
+    </div>`;
+    $("#fGiris").onsubmit = async e => { e.preventDefault(); const d = await islem({islem:"giris", kimlik:$("#gK").value.trim(), sifre:$("#gS").value}, null, e.submitter); if (d) showTab("odevler"); };
+    $("#fKayit") && ($("#fKayit").onsubmit = async e => {
+      e.preventDefault();
+      if ($("#kS").value !== $("#kS2").value){ toast("Şifreler aynı değil.", true); return; }
+      const d = await islem({islem:"kayit", no:$("#kNo").value.trim(), ad:$("#kAd").value.trim(), eposta:$("#kE").value.trim(), sifre:$("#kS").value}, null, e.submitter);
+      if (d) showTab("odevler");
+    });
+    return;
+  }
+  const b = S.ben, bir = S.pub?.ayarlar?.birakabilir;
+  el.innerHTML = `
+    <div class="panel"><h2>Ödevlerim</h2>
+      ${b.secimler.length ? `<div class="tablewrap"><table class="t"><thead><tr><th>Ders</th><th>Ödev</th><th>Durum</th><th>Seçim</th><th>Öğretmen notu</th><th style="min-width:230px">İşlem</th></tr></thead><tbody>
+      ${b.secimler.map(s => `<tr${s.durum==="iptal"?' style="opacity:.6"':""}>
+        <td>${esc(s.ders)}</td><td><b>${esc(s.baslik)}</b>${s.ogrenciNotu?`<div class="sub">Notunuz: ${esc(s.ogrenciNotu)}</div>`:""}</td>
+        <td><span class="badge d-${s.durum}">${DURUM[s.durum]||esc(s.durum)}</span><div class="sub">${esc(s.guncelleme)}</div></td>
+        <td>${esc(s.secim)}</td><td>${esc(s.ogretmenNotu)}</td>
+        <td>${s.durum==="iptal"||s.durum==="degerlendirildi" ? "" : `<div class="toolbar" style="margin:0">
+          ${s.durum!=="hazirlaniyor"&&s.durum!=="teslim"?`<button class="btn small" data-d="hazirlaniyor" data-id="${esc(s.id)}">Hazırlıyorum</button>`:""}
+          ${s.durum!=="teslim"?`<button class="btn small green" data-d="teslim" data-id="${esc(s.id)}">Teslim ettim</button>`:""}
+          ${bir&&s.durum==="secildi"?`<button class="btn small danger" data-birak="${esc(s.id)}">Bırak</button>`:""}</div>`}</td></tr>`).join("")}
+      </tbody></table></div>` : `<p>Henüz ödev seçmediniz. <a href="#odevler">Ödevler</a> sekmesinden seçebilirsiniz.</p>`}
+    </div>
+    <div class="panel"><h2>Hesap</h2>
+      <p class="sub">${esc(b.ad)} · ${esc(b.no)} · ${esc(b.eposta)}</p>
+      <details><summary>Şifre değiştir</summary>
+        <form class="form" id="fSifre" style="margin-top:10px">
+          <label>Mevcut şifre<input id="sE" type="password" required autocomplete="current-password"></label>
+          <label>Yeni şifre<input id="sY" type="password" required minlength="6" autocomplete="new-password"></label>
+          <div class="full"><button class="btn primary" type="submit">Değiştir</button></div>
+        </form></details>
+    </div>`;
+  el.querySelectorAll("[data-d]").forEach(x => x.onclick = async () => {
+    let not = null;
+    if (x.dataset.d==="teslim"){ not = prompt("Teslimle ilgili not (isteğe bağlı; ör. dosyayı nereye yüklediğiniz):", ""); if (not===null) return; }
+    await islem({islem:"ogrDurum", token:S.token, secimId:x.dataset.id, durum:x.dataset.d, not}, null, x);
+  });
+  el.querySelectorAll("[data-birak]").forEach(x => x.onclick = async () => {
+    if (!confirm("Ödevi bırakırsanız başka bir öğrenci hemen seçebilir. Emin misiniz?")) return;
+    await islem({islem:"birak", token:S.token, secimId:x.dataset.birak}, null, x);
+  });
+  $("#fSifre").onsubmit = async e => { e.preventDefault(); await islem({islem:"sifreDegistir", token:S.token, eski:$("#sE").value, yeni:$("#sY").value}, null, e.submitter); };
+}
+
+/* ---------------- YÖNETİM ---------------- */
+function renderYonetim(){
+  const el = $("#v-yonetim");
+  if (!API_URL){ el.innerHTML = `<div class="panel">Önce <code>API_URL</code> ayarlanmalı.</div>`; return; }
+  if (!S.adminToken || !S.adm){
+    el.innerHTML = `<div class="panel" style="max-width:440px"><h2>Öğretmen girişi</h2>
+      <form class="form" id="fAdm"><label class="full">Yönetici şifresi<input id="aS" type="password" required autocomplete="current-password"></label>
+      <div class="full"><button class="btn primary" type="submit">Giriş</button></div></form>
+      ${S.adminToken?`<p class="sub">Yükleniyor…</p>`:""}</div>`;
+    $("#fAdm").onsubmit = async e => { e.preventDefault(); await islem({islem:"adminGiris", sifre:$("#aS").value}, null, e.submitter); };
+    if (S.adminToken && !S.adm) admYukle().then(render);
+    return;
+  }
+  const tabs = {pano:"Pano", secimler:"Seçimler", odevler:"Ödevler", dersler:"Dersler", ogrenciler:"Öğrenciler", ayarlar:"Ayarlar"};
+  el.innerHTML = `<div class="subtabs">${Object.entries(tabs).map(([k,v])=>`<button data-at="${k}" aria-selected="${S.ui.admTab===k}">${v}</button>`).join("")}
+    <button id="admYenile" style="margin-left:auto">↻ Yenile</button></div><div id="admBody"></div>`;
+  el.querySelectorAll("[data-at]").forEach(b => b.onclick = () => { S.ui.admTab = b.dataset.at; renderYonetim(); });
+  $("#admYenile").onclick = async e => { e.target.disabled = true; await admYukle(); await yukle(); render(); };
+  ({pano:admPano, secimler:admSecimler, odevler:admOdevler, dersler:admDersler, ogrenciler:admOgrenciler, ayarlar:admAyarlar})[S.ui.admTab]($("#admBody"));
+}
+const admAktif = () => S.adm.secimler.filter(s=>s.durum!=="iptal");
+const odevAd = id => (S.adm.odevler.find(o=>o.id===id)||{}).baslik || "(silinmiş ödev)";
+const evet = v => ["EVET","E","TRUE","1","AÇIK","ACIK"].includes(String(v||"").trim().toLocaleUpperCase("tr"));
+const evetBos = v => String(v||"").trim()==="" ? true : evet(v);
+function dersSecenek(sel, bos="—"){ return (bos!==null?`<option value="">${bos}</option>`:"") + S.adm.dersler.map(d=>`<option value="${esc(d.id)}" ${d.id===sel?"selected":""}>${esc(d.ad)}</option>`).join(""); }
+
+function admPano(el){
+  const akt = admAktif();
+  const kart = d => {
+    const od = S.adm.odevler.filter(o=>o.dersId===d.id);
+    const ss = akt.filter(s=>s.dersId===d.id);
+    const kont = od.reduce((t,o)=>t+Math.max(1,+o.kontenjan||1),0);
+    const doluOd = od.filter(o => ss.filter(s=>s.odevId===o.id).length >= Math.max(1,+o.kontenjan||1)).length;
+    const say = k => ss.filter(s=>s.durum===k).length;
+    const toplam = Math.max(kont, 1);
+    return `<div class="stat"><h3>${esc(d.ad)} ${!evetBos(d.acik)?'<span class="badge b-kapali">gizli</span>':""} ${!evetBos(d.secimAcik)?'<span class="badge b-kapali">seçim kapalı</span>':""}</h3>
+      <div class="kpis"><div><b>${od.length}</b>ödev</div><div><b>${ss.length}</b>seçim</div><div><b>${od.length-doluOd}</b>boş ödev</div><div><b>${say("teslim")+say("degerlendirildi")}</b>teslim</div></div>
+      <div class="bar">${Object.keys(DRENK).map(k=>`<span style="width:${say(k)/toplam*100}%;background:${DRENK[k]}" title="${DURUM[k]}: ${say(k)}"></span>`).join("")}</div>
+      <div class="legend">${Object.keys(DRENK).map(k=>`<span><i style="background:${DRENK[k]}"></i>${DURUM[k]} ${say(k)}</span>`).join("")}<span><i style="background:#eef1f4;border:1px solid #d9e1e7"></i>Boş yer ${Math.max(0,kont-ss.length)}</span></div>
+      <button class="btn small" style="margin-top:10px" data-git="${esc(d.id)}">Seçimleri gör</button></div>`;
+  };
+  const bosOdevler = S.adm.odevler.filter(o => akt.filter(s=>s.odevId===o.id).length < Math.max(1,+o.kontenjan||1));
+  const son = [...S.adm.secimler].sort((a,b)=>String(b.guncelleme).localeCompare(String(a.guncelleme))).slice(0,10);
+  el.innerHTML = `
+    <div class="banner info">Bildirimler <b>${esc(S.adm.bildirim)}</b> adresine gider. Toplam ${S.adm.ogrenciler.filter(o=>o.kayitli).length} kayıtlı öğrenci, ${akt.length} aktif seçim.</div>
+    ${S.adm.dersler.length ? `<div class="stats">${S.adm.dersler.map(kart).join("")}</div>` : `<div class="empty">Henüz ders yok. <b>Dersler</b> sekmesinden ekleyin.</div>`}
+    <div class="panel" style="margin-top:16px"><h2>Seçilmemiş (boş yeri olan) ödevler · ${bosOdevler.length}</h2>
+      ${S.adm.dersler.map(d => { const l = bosOdevler.filter(o=>o.dersId===d.id); return l.length ? `<details><summary>${esc(d.ad)} (${l.length})</summary><ul>${l.map(o=>`<li>${esc(o.baslik)}${!evetBos(o.acik)?' <span class="badge b-kapali">kapalı</span>':""}</li>`).join("")}</ul></details>` : ""; }).join("") || "<p>Tüm ödevler seçilmiş.</p>"}
+    </div>
+    <div class="panel"><h2>Son hareketler</h2>
+      ${son.length ? `<div class="tablewrap"><table class="t"><thead><tr><th>Zaman</th><th>Öğrenci</th><th>Ders</th><th>Ödev</th><th>Durum</th></tr></thead><tbody>
+      ${son.map(s=>`<tr><td>${esc(s.guncelleme)}</td><td>${esc(s.ad)} <span class="sub">${esc(s.no)}</span></td><td>${esc(dersAd(s.dersId))}</td><td>${esc(odevAd(s.odevId))}</td><td><span class="badge d-${s.durum}">${DURUM[s.durum]}</span></td></tr>`).join("")}</tbody></table></div>` : "<p>Henüz seçim yok.</p>"}
+    </div>`;
+  el.querySelectorAll("[data-git]").forEach(b => b.onclick = () => { S.ui.admDers = b.dataset.git; S.ui.admTab = "secimler"; renderYonetim(); });
+}
+
+function admSecimler(el){
+  el.innerHTML = `<div class="panel">
+    <div class="toolbar">
+      <select class="inp" id="sD">${dersSecenek(S.ui.admDers, "Tüm dersler")}</select>
+      <select class="inp" id="sDu"><option value="aktif" ${S.ui.admDurum==="aktif"?"selected":""}>Aktif (iptal hariç)</option><option value="" ${S.ui.admDurum===""?"selected":""}>Tümü</option>${Object.entries(DURUM).map(([k,v])=>`<option value="${k}" ${S.ui.admDurum===k?"selected":""}>${v}</option>`).join("")}</select>
+      <input class="inp grow" id="sA" placeholder="Öğrenci, numara, e-posta veya ödev ara" value="${esc(S.ui.admAra)}">
+      <button class="btn" id="csv">Excel/CSV indir</button>
+    </div>
+    <div class="tablewrap"><table class="t"><thead><tr><th>Ders</th><th>Ödev</th><th>Öğrenci</th><th>Seçim</th><th style="width:150px">Durum</th><th style="min-width:180px">Öğretmen notu</th><th>Öğrenci notu</th><th style="width:150px"></th></tr></thead><tbody id="sRows"></tbody></table></div>
+  </div>
+  <div class="panel"><h2>Öğrenciye ödev ata</h2>
+    <div class="form"><label>Ödev<select id="atO">${S.adm.odevler.filter(o => admAktif().filter(s=>s.odevId===o.id).length < Math.max(1,+o.kontenjan||1)).map(o=>`<option value="${esc(o.id)}">${esc(dersAd(o.dersId))} — ${esc(o.baslik)}</option>`).join("")}</select></label>
+    <label>Öğrenci<select id="atN">${S.adm.ogrenciler.map(o=>`<option value="${esc(o.no)}">${esc(o.no)} — ${esc(o.ad)}</option>`).join("")}</select></label></div>
+    <div style="margin-top:10px"><button class="btn primary" id="atBtn">Ata</button></div></div>`;
+  const filtreli = () => { const q = norm(S.ui.admAra); return S.adm.secimler.filter(s => (!S.ui.admDers || s.dersId===S.ui.admDers)
+      && (S.ui.admDurum==="" || (S.ui.admDurum==="aktif" ? s.durum!=="iptal" : s.durum===S.ui.admDurum))
+      && norm([s.ad,s.no,s.eposta,odevAd(s.odevId)].join(" ")).includes(q)).sort((a,b)=>String(b.secim).localeCompare(String(a.secim))); };
+  const ciz = () => { const l = filtreli();
+    $("#sRows").innerHTML = l.length ? l.map(s=>`<tr data-id="${esc(s.id)}">
+      <td>${esc(dersAd(s.dersId))}</td><td><b>${esc(odevAd(s.odevId))}</b></td>
+      <td>${esc(s.ad)}<div class="sub">${esc(s.no)} · ${esc(s.eposta)}</div></td><td class="sub">${esc(s.secim)}<br>güncel: ${esc(s.guncelleme)}</td>
+      <td><select data-f="durum">${Object.entries(DURUM).map(([k,v])=>`<option value="${k}" ${s.durum===k?"selected":""}>${v}</option>`).join("")}</select></td>
+      <td><textarea data-f="ogretmenNotu" maxlength="1000">${esc(s.ogretmenNotu)}</textarea></td><td>${esc(s.ogrenciNotu)}</td>
+      <td><div class="toolbar" style="margin:0"><button class="btn small primary" data-kaydet>Kaydet</button>${s.durum!=="iptal"?`<button class="btn small danger" data-iptal>İptal et</button>`:""}</div></td></tr>`).join("")
+      : `<tr><td colspan="8" class="sub">Kayıt yok.</td></tr>`;
+    $("#sRows").querySelectorAll("tr[data-id]").forEach(tr => {
+      const id = tr.dataset.id, v = f => tr.querySelector(`[data-f=${f}]`).value;
+      tr.querySelector("[data-kaydet]").onclick = e => islem({islem:"secimGuncelle", token:S.adminToken, id, durum:v("durum"), ogretmenNotu:v("ogretmenNotu")}, null, e.target);
+      const ip = tr.querySelector("[data-iptal]");
+      if (ip) ip.onclick = e => { const n = prompt("İptal nedeni (öğrenciye e-postayla iletilir, boş bırakabilirsiniz):", v("ogretmenNotu")); if (n===null) return; islem({islem:"secimGuncelle", token:S.adminToken, id, durum:"iptal", ogretmenNotu:n}, null, e.target); };
+    }); };
+  ciz();
+  $("#sD").onchange = e => { S.ui.admDers = e.target.value; ciz(); };
+  $("#sDu").onchange = e => { S.ui.admDurum = e.target.value; ciz(); };
+  $("#sA").oninput = e => { S.ui.admAra = e.target.value; ciz(); };
+  $("#csv").onclick = () => csvIndir("odev_secimleri.csv", ["Ders","Ödev","Öğrenci no","Ad soyad","E-posta","Durum","Seçim","Güncelleme","Öğretmen notu","Öğrenci notu"],
+    filtreli().map(s=>[dersAd(s.dersId),odevAd(s.odevId),s.no,s.ad,s.eposta,DURUM[s.durum],s.secim,s.guncelleme,s.ogretmenNotu,s.ogrenciNotu]));
+  $("#atBtn").onclick = e => { if (!$("#atO").value || !$("#atN").value) return toast("Ödev ve öğrenci seçin.", true); islem({islem:"adminAta", token:S.adminToken, odevId:$("#atO").value, no:$("#atN").value}, null, e.target); };
+}
+function csvIndir(ad, bas, satirlar){
+  const csv = "﻿" + [bas].concat(satirlar).map(r => r.map(v => `"${String(v??"").replace(/"/g,'""')}"`).join(";")).join("\r\n");
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"})); a.download = ad; a.click();
+}
+
+function admOdevler(el){
+  if (!S.adm.dersler.length){ el.innerHTML = `<div class="empty">Önce <b>Dersler</b> sekmesinden ders ekleyin.</div>`; return; }
+  if (!S.ui.admDers || !S.adm.dersler.some(d=>d.id===S.ui.admDers)) S.ui.admDers = S.adm.dersler[0].id;
+  const akt = admAktif();
+  const l = S.adm.odevler.filter(o=>o.dersId===S.ui.admDers);
+  el.innerHTML = `<div class="panel">
+    <div class="toolbar"><label class="sub">Ders</label><select class="inp" id="oD">${dersSecenek(S.ui.admDers, null)}</select>
+      <button class="btn primary" id="oYeni">+ Yeni ödev</button><button class="btn" id="oToplu">Toplu yükle (Excel'den yapıştır)</button>
+      <button class="btn" id="oCsv">Listeyi indir</button></div>
+    <div class="tablewrap"><table class="t"><thead><tr><th>Başlık</th><th>Kategori</th><th>MÜDEK</th><th>Kontenjan</th><th>Açık</th><th>Seçen</th><th style="width:130px"></th></tr></thead><tbody>
+    ${l.length ? l.map(o => { const ss = akt.filter(s=>s.odevId===o.id); return `<tr>
+      <td><b>${esc(o.baslik)}</b>${o.aciklama?`<div class="sub">${esc(o.aciklama.slice(0,160))}${o.aciklama.length>160?"…":""}</div>`:""}</td>
+      <td>${esc(o.kategori)}</td><td>${esc(o.mudek)}</td><td>${esc(o.kontenjan||1)}</td><td>${evetBos(o.acik)?"Evet":"<b>Hayır</b>"}</td>
+      <td>${ss.map(s=>`${esc(s.ad)} <span class="badge d-${s.durum}">${DURUM[s.durum]}</span>`).join("<br>") || '<span class="badge b-bos">Boş</span>'}</td>
+      <td><div class="toolbar" style="margin:0"><button class="btn small" data-duz="${esc(o.id)}">Düzenle</button><button class="btn small danger" data-sil="${esc(o.id)}">Sil</button></div></td></tr>`; }).join("")
+      : `<tr><td colspan="7" class="sub">Bu derste henüz ödev yok.</td></tr>`}
+    </tbody></table></div></div>`;
+  $("#oD").onchange = e => { S.ui.admDers = e.target.value; admOdevler(el); };
+  $("#oYeni").onclick = () => odevFormu({dersId:S.ui.admDers, kontenjan:1, acik:"EVET"});
+  $("#oToplu").onclick = topluFormu;
+  $("#oCsv").onclick = () => csvIndir("odevler.csv", ["Başlık","Açıklama","Kategori","MÜDEK","Kontenjan","Açık","Seçen"], l.map(o=>[o.baslik,o.aciklama,o.kategori,o.mudek,o.kontenjan,o.acik,akt.filter(s=>s.odevId===o.id).map(s=>s.ad+" ("+s.no+")").join(", ")]));
+  el.querySelectorAll("[data-duz]").forEach(b => b.onclick = () => odevFormu(S.adm.odevler.find(o=>o.id===b.dataset.duz)));
+  el.querySelectorAll("[data-sil]").forEach(b => b.onclick = () => { const o = S.adm.odevler.find(x=>x.id===b.dataset.sil); if (confirm(`"${o.baslik}" silinsin mi?`)) islem({islem:"odevSil", token:S.adminToken, id:o.id}, null, b); });
+}
+function modal(html){ $("#sheet").innerHTML = html; $("#ov").classList.add("open"); }
+function kapat(){ $("#ov").classList.remove("open"); }
+$("#ov").addEventListener("click", e => { if (e.target.id==="ov") kapat(); });
+document.addEventListener("keydown", e => { if (e.key==="Escape") kapat(); });
+function odevFormu(o){
+  modal(`<h2>${o.id?"Ödevi düzenle":"Yeni ödev"}</h2>
+    <form class="form" id="fO">
+      <label class="full">Ders<select id="fD">${dersSecenek(o.dersId, null)}</select></label>
+      <label class="full">Başlık<input id="fB" required maxlength="300" value="${esc(o.baslik)}"></label>
+      <label class="full">Açıklama / görev tanımı<textarea id="fA" maxlength="3000">${esc(o.aciklama)}</textarea></label>
+      <label>Kategori<input id="fK" maxlength="80" value="${esc(o.kategori)}" placeholder="ör. Proje, Rapor, Tasarım" list="katList"></label>
+      <label>MÜDEK program çıktıları<input id="fM" maxlength="300" value="${esc(o.mudek)}" placeholder="ör. PÇ2, PÇ3, PÇ8"></label>
+      <label>Kontenjan (kişi)<input id="fN" type="number" min="1" max="50" value="${esc(o.kontenjan||1)}"></label>
+      <label>Seçime açık<select id="fC"><option value="EVET">Evet</option><option value="HAYIR" ${!evetBos(o.acik)?"selected":""}>Hayır</option></select></label>
+      <div class="full toolbar"><button class="btn primary" type="submit">Kaydet</button><button class="btn" type="button" id="fX">Vazgeç</button></div>
+    </form><datalist id="katList">${[...new Set(S.adm.odevler.map(x=>x.kategori).filter(Boolean))].map(k=>`<option value="${esc(k)}">`).join("")}</datalist>`);
+  $("#fX").onclick = kapat;
+  $("#fO").onsubmit = async e => { e.preventDefault();
+    const d = await islem({islem:"odevKaydet", token:S.adminToken, odev:{id:o.id, dersId:$("#fD").value, baslik:$("#fB").value, aciklama:$("#fA").value, kategori:$("#fK").value, mudek:$("#fM").value, kontenjan:$("#fN").value, acik:$("#fC").value}}, null, e.submitter);
+    if (d) kapat(); };
+}
+function topluAyristir(metin){
+  return metin.split(/\r?\n/).map(s=>s.replace(/\s+$/,"")).filter(s=>s.trim()).map(s => { const c = s.split("\t").map(x=>x.trim());
+    return {baslik:c[0]||"", aciklama:c[1]||"", kategori:c[2]||"", mudek:c[3]||"", kontenjan:c[4]||1}; })
+    .filter(r => r.baslik && !/^(başlık|baslik|ödev|odev)$/i.test(r.baslik));
+}
+function topluFormu(){
+  modal(`<h2>Toplu ödev yükle</h2>
+    <p class="sub">Excel'de sütunları şu sırayla hazırlayıp satırları kopyalayın ve aşağıya yapıştırın:<br><b>Başlık | Açıklama | Kategori | MÜDEK çıktıları | Kontenjan</b> (yalnızca Başlık zorunlu; başlık satırı varsa atlanır). Her satır bir ödev olur.</p>
+    <div class="form"><label class="full">Ders<select id="tD">${dersSecenek(S.ui.admDers, null)}</select></label>
+    <label class="full">Satırlar<textarea id="tT" style="min-height:200px;font-family:ui-monospace,Consolas,monospace;font-size:12px" placeholder="Hidrojen yakıt hücreli araç analizi&#9;Bir yakıt hücreli aracın…&#9;Rapor&#9;PÇ1, PÇ4&#9;1"></textarea></label></div>
+    <p class="sub" id="tOn">0 ödev algılandı.</p>
+    <div class="toolbar"><button class="btn primary" id="tE">Ekle</button><button class="btn" id="tX">Vazgeç</button></div>`);
+  $("#tT").oninput = () => { const r = topluAyristir($("#tT").value); $("#tOn").innerHTML = `${r.length} ödev algılandı.` + (r[0] ? ` İlk satır: <b>${esc(r[0].baslik)}</b>${r[0].kategori?" · "+esc(r[0].kategori):""}${r[0].mudek?" · "+esc(r[0].mudek):""}` : ""); };
+  $("#tX").onclick = kapat;
+  $("#tE").onclick = async e => { const r = topluAyristir($("#tT").value); if (!r.length) return toast("Satır bulunamadı.", true);
+    const d = await islem({islem:"odevTopluEkle", token:S.adminToken, dersId:$("#tD").value, satirlar:r}, null, e.target); if (d) { S.ui.admDers = $("#tD")?.value || S.ui.admDers; kapat(); } };
+}
+
+function admDersler(el){
+  const akt = admAktif();
+  el.innerHTML = `<div class="panel"><h2>Dersler</h2>
+    <p class="sub">“Görünür: Hayır” yapılan ders öğrencilere gösterilmez. “Seçim açık: Hayır” ile ödevler görünür ama seçilemez.</p>
+    <div class="tablewrap"><table class="t"><thead><tr><th style="min-width:200px">Ders adı</th><th style="min-width:240px">Açıklama (öğrenciye görünür)</th><th>Görünür</th><th>Seçim açık</th><th>Ödev / seçim</th><th style="width:150px"></th></tr></thead><tbody>
+    ${S.adm.dersler.map(d=>`<tr data-id="${esc(d.id)}"><td><input data-f="ad" value="${esc(d.ad)}"></td><td><textarea data-f="aciklama">${esc(d.aciklama)}</textarea></td>
+      <td><select data-f="acik"><option value="EVET">Evet</option><option value="HAYIR" ${!evetBos(d.acik)?"selected":""}>Hayır</option></select></td>
+      <td><select data-f="secimAcik"><option value="EVET">Evet</option><option value="HAYIR" ${!evetBos(d.secimAcik)?"selected":""}>Hayır</option></select></td>
+      <td>${S.adm.odevler.filter(o=>o.dersId===d.id).length} / ${akt.filter(s=>s.dersId===d.id).length}</td>
+      <td><div class="toolbar" style="margin:0"><button class="btn small primary" data-k>Kaydet</button><button class="btn small danger" data-s>Sil</button></div></td></tr>`).join("")}
+    <tr data-id=""><td><input data-f="ad" placeholder="Yeni ders adı (ör. Taşıt Teknolojileri)"></td><td><textarea data-f="aciklama" placeholder="ör. 2026-2027 Güz, MÜDEK PÇ2–PÇ4"></textarea></td>
+      <td><select data-f="acik"><option value="EVET">Evet</option><option value="HAYIR">Hayır</option></select></td><td><select data-f="secimAcik"><option value="EVET">Evet</option><option value="HAYIR">Hayır</option></select></td><td></td>
+      <td><button class="btn small green" data-k>+ Ekle</button></td></tr>
+    </tbody></table></div></div>`;
+  el.querySelectorAll("tr[data-id]").forEach(tr => { const v = f => tr.querySelector(`[data-f=${f}]`).value;
+    tr.querySelector("[data-k]").onclick = e => islem({islem:"dersKaydet", token:S.adminToken, ders:{id:tr.dataset.id||undefined, ad:v("ad"), aciklama:v("aciklama"), acik:v("acik"), secimAcik:v("secimAcik")}}, null, e.target);
+    const s = tr.querySelector("[data-s]"); if (s) s.onclick = e => { if (confirm("Ders silinsin mi? (Ödevi olan ders silinemez.)")) islem({islem:"dersSil", token:S.adminToken, id:tr.dataset.id}, null, e.target); };
+  });
+}
+
+function admOgrenciler(el){
+  const akt = admAktif();
+  el.innerHTML = `<div class="panel"><h2>Öğrenciler · ${S.adm.ogrenciler.length}</h2>
+    <div class="toolbar"><input class="inp grow" id="oA" placeholder="Ara" value="${esc(S.ui.ogrAra)}"><button class="btn" id="oC">CSV indir</button></div>
+    <div class="tablewrap"><table class="t"><thead><tr><th>No</th><th>Ad soyad</th><th>E-posta</th><th>Kayıt</th><th>Aktif ödevler</th><th>Durum</th><th style="width:200px"></th></tr></thead><tbody id="oR"></tbody></table></div></div>`;
+  const ciz = () => { const q = norm(S.ui.ogrAra); const l = S.adm.ogrenciler.filter(o=>norm([o.no,o.ad,o.eposta].join(" ")).includes(q));
+    $("#oR").innerHTML = l.map(o=>`<tr><td>${esc(o.no)}</td><td>${esc(o.ad)}</td><td>${esc(o.eposta)}</td><td class="sub">${o.kayitli?esc(o.kayit):"kayıt olmadı"}</td>
+      <td>${akt.filter(s=>s.no===o.no).map(s=>`${esc(dersAd(s.dersId))}: ${esc(odevAd(s.odevId))}`).join("<br>")}</td>
+      <td>${o.durum==="pasif"?'<span class="badge d-iptal">Pasif</span>':'<span class="badge b-bos">Aktif</span>'}</td>
+      <td><div class="toolbar" style="margin:0">${o.kayitli?`<button class="btn small" data-sf="${esc(o.no)}">Şifre sıfırla</button>`:""}<button class="btn small ${o.durum==="pasif"?"":"danger"}" data-pa="${esc(o.no)}" data-y="${o.durum==="pasif"?"aktif":"pasif"}">${o.durum==="pasif"?"Aktif yap":"Pasif yap"}</button></div></td></tr>`).join("") || `<tr><td colspan="7" class="sub">Öğrenci yok.</td></tr>`;
+    $("#oR").querySelectorAll("[data-sf]").forEach(b => b.onclick = async () => { if (!confirm(b.dataset.sf+" numaralı öğrencinin şifresi sıfırlansın mı?")) return;
+      const d = await islem({islem:"ogrenciSifirla", token:S.adminToken, no:b.dataset.sf}, null, b);
+      if (d?.yeniSifre) modal(`<h2>Yeni şifre</h2><p>${esc(b.dataset.sf)} numaralı öğrencinin yeni şifresi:</p><p style="font-size:24px;font-family:ui-monospace,monospace"><b>${esc(d.yeniSifre)}</b></p><p class="sub">Bu şifre bir daha gösterilmez. Öğrenciye iletin; giriş yaptıktan sonra değiştirebilir.</p><button class="btn primary" onclick="kapat()">Tamam</button>`); });
+    $("#oR").querySelectorAll("[data-pa]").forEach(b => b.onclick = () => islem({islem:"ogrenciDurum", token:S.adminToken, no:b.dataset.pa, durum:b.dataset.y}, null, b)); };
+  ciz();
+  $("#oA").oninput = e => { S.ui.ogrAra = e.target.value; ciz(); };
+  $("#oC").onclick = () => csvIndir("ogrenciler.csv", ["No","Ad soyad","E-posta","Kayıt","Durum","Aktif ödevler"], S.adm.ogrenciler.map(o=>[o.no,o.ad,o.eposta,o.kayit,o.durum,akt.filter(s=>s.no===o.no).map(s=>dersAd(s.dersId)+": "+odevAd(s.odevId)).join(" | ")]));
+}
+
+function admAyarlar(el){
+  const evh = new Set(["KAYIT_ACIK","KAYIT_SADECE_LISTE","OGRENCI_BIRAKABILIR","DOLU_ISIM_GOSTER","BILDIRIM_SECIM","BILDIRIM_TESLIM","OGRENCIYE_ONAY"]);
+  const ad = {KAYIT_ACIK:"Öğrenci kaydı açık", KAYIT_SADECE_LISTE:"Yalnızca listedeki numaralar kayıt olabilir", EPOSTA_ALAN_ADI:"İzin verilen e-posta uzantısı", DERS_BASINA_ODEV:"Bir derste öğrenci başına ödev sayısı",
+    OGRENCI_BIRAKABILIR:"Öğrenci ödevini bırakabilir", DOLU_ISIM_GOSTER:"Dolu ödevde öğrenci adını göster", BILDIRIM_EPOSTA:"Bildirim e-postası", BILDIRIM_SECIM:"Seçimde bana e-posta gönder",
+    BILDIRIM_TESLIM:"Teslim/bırakmada bana e-posta gönder", OGRENCIYE_ONAY:"Öğrenciye seçim/iptal e-postası gönder", DUYURU:"Duyuru"};
+  el.innerHTML = `<div class="panel"><h2>Ayarlar</h2><form class="form" id="fAy">
+    ${S.adm.ayarlar.map(a => `<label class="${a.anahtar==="DUYURU"?"full":""}">${esc(ad[a.anahtar]||a.anahtar)}
+      ${evh.has(a.anahtar) ? `<select data-k="${a.anahtar}"><option value="EVET">Evet</option><option value="HAYIR" ${!evet(a.deger)?"selected":""}>Hayır</option></select>`
+        : `<input data-k="${a.anahtar}" value="${esc(a.deger)}" ${a.anahtar==="DERS_BASINA_ODEV"?'type="number" min="1" max="20"':""}>`}
+      <span class="sub" style="font-weight:400">${esc(a.aciklama)}</span></label>`).join("")}
+    <div class="full"><button class="btn primary" type="submit">Kaydet</button></div></form></div>
+    <div class="panel"><h2>Bilgi</h2><p class="sub">Yönetici şifresini değiştirmek için e-tabloda <b>Ödev Sistemi → Yönetici şifresi belirle</b> menüsünü kullanın. Tüm veriler Google E-Tablonuzdadır; oradan da düzenleyebilirsiniz.</p></div>`;
+  $("#fAy").onsubmit = e => { e.preventDefault(); const o = {}; el.querySelectorAll("[data-k]").forEach(i => o[i.dataset.k] = i.value); islem({islem:"ayarKaydet", token:S.adminToken, ayarlar:o}, null, e.submitter); };
+}
+
+/* ---------------- başlatma ---------------- */
+(async function init(){
+  const h = location.hash.slice(1);
+  showTab(["odevler","hesap","yonetim"].includes(h) ? h : "odevler", false);
+  await yukle();
+  if (S.adminToken) await admYukle();
+  render();
+  setInterval(async () => {
+    if (document.hidden || !API_URL || $("#ov").classList.contains("open")) return;
+    const ae = document.activeElement; if (ae && ["INPUT","TEXTAREA","SELECT"].includes(ae.tagName)) return;
+    if (S.ui.tab === "odevler"){ await yukle(); renderOdevler(); renderUst(); }
+  }, 30000);
+})();
+</script>
+</body>
+</html>
